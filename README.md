@@ -3,16 +3,18 @@
 
 # Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
 
-[YouTube playlist](https://www.youtube.com/playlist?list=PLIK1B9HNGKX8) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
+[Deployment & Operations Runbook](docs/DEPLOYMENT-v2.md) • [YouTube Playlist](https://youtube.com) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
 
 ## Table of Contents
 
 - [Project Overview](#project-overview)
-- [Store Features](#Store-Features)
+- [Store Features](#store-features)
+- [Docker Deployment & Operations Runbook](docs/DEPLOYMENT-v2.md)
 - [Quick Start — Installation & Setup](#quick-start--installation--setup)
 - [Architecture & Tutorial Notes](#architecture--tutorial-notes)
 - [Progress & Timeline (Condensed)](#progress--timeline-condensed)
 - [Contact & License](#contact--license)
+
 
 ## Project Overview
 
