@@ -61,7 +61,7 @@ Configuration (NGINX, HOST FILE)
 
 Download the zip file for copy and paste in the required places shown in the video. [Commands.zip](https://github.com/user-attachments/files/31552456/Commands.zip)
 
-
+ 
 Run the solution (from Visual Studio or CLI):
 
    - To run the web app project: dotnet run --project src/YourWebProject/YourWebProject.csproj
