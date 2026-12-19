@@ -1,9 +1,24 @@
-﻿**/.vs/
-**/.vscode/
-**/bin/
-**/obj/
+﻿# IDE & Git metadata
 .git/
 .gitignore
+.dockerignore
+**/.vs/
+**/.vscode/
+
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# Environment & secrets (injected at runtime via docker-compose)
 .env
+.env.*
+
+# Documentation & local research (never needed inside runtime images)
+docs/
 Docs/
 Research/
+*.md
+
+# Host-mounted runtime logs & uploaded tenant files
+logs/
+Main.WebAppCore/wwwroot/TenantFileSessionRoot/

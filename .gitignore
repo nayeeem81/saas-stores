@@ -361,14 +361,18 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Environment & Secret Files (Never commit .env credentials)
+.env
+.env.*
+!.env.example
+
+# Local scratch files & specific license exclusions
 /TextFileDatabaseDegradatinMultiTenant.txt
 /Main.slnx
-/TextFileDatabaseDegradatinMultiTenant.txt
-*.md
-/Main.WebAppCore/LICENSE.txt
 /Main.WebAppCore/LICENSE.txt
 /Docs/LICENSE.txt
 
-# Runtime tenant uploads
+# Runtime tenant uploads & Docker log mounts
 Main.WebAppCore/wwwroot/TenantFileSessionRoot/
-
+logs/

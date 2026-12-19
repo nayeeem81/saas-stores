@@ -9,6 +9,7 @@
     <File Path="PublishCommandsHelp.txt" />
   </Folder>
   <Folder Name="/docs/">
+    <File Path="docs/DEPLOYMENT-v2.md" />
     <File Path="docs/index.html" />
     <File Path="docs/PublishCommandsHelp.txt" />
     <File Path="docs/site.css" />

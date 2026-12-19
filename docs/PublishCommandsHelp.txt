@@ -1,7 +1,6 @@
-################################################################################
-####################### CLI DBCONTEXT MIGRATION COMMANDS #######################
-################################################################################
-
+# CLI commands before running docker-compose up for the first time (to avoid EF Core runtime errors 
+in the saas-db-migrator container)
+####################################################################################################
 # Go to Solution root directory
 cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
 
@@ -25,10 +24,7 @@ dotnet ef migrations add InitialCreateLog1 `
   --context Main.Infrastructure.DatabaseContext.LogDbContext `
   --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
   --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
-
-################################################################################
-############################# STATE ZERO IN DOCKER #############################
-################################################################################
+############################# STATE ZERO IN DOCKER #####################################################
 
 # 1. Stop and remove saas-stores stack (containers, local volumes, and images)
 cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
@@ -44,23 +40,6 @@ docker volume rm tenant_nginx_conf certbot_certs certbot_webroot saas-stores_sql
 docker network rm shared-platform-net 2>$null
 docker system prune -a -f
 
-# 4. Verify State Zero (all three outputs should be empty)
-docker ps -a
-docker images
-docker volume ls
-
-################################################################################
-############## FND DOCKER COMPOSE FILE PATHS TO RUN THE BUILD COMMANDS #########
-################################################################################
-
-Get-ChildItem -Path C:\VisualStudioPyProjects\multi-tenant-saas-stores -Recurse -Filter *compose* | Select-Object FullName
-
-################################################################################
-################################################################################
-############## RUN DOCKER NETWORK, VOLUME, COMPOSE COMMANDS ####################
-################################################################################
-################################################################################
-
 # 1. Tear down any existing stacks and resources to State Zero
 cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
 docker compose down -v --rmi all
@@ -73,40 +52,44 @@ docker volume rm tenant_nginx_conf certbot_certs certbot_webroot saas-stores_sql
 docker network rm shared-platform-net 2>$null
 docker system prune -a -f
 
-# 2. Initialize shared external network and volumes
+docker ps -a
+docker images
+docker volume ls
+
+# 2. Verify all docker-compose.yml files in the solution (inside this folder, we have both .net stack and python stack)
+Get-ChildItem -Path C:\VisualStudioPyProjects\multi-tenant-saas-stores -Recurse -Filter *compose* | Select-Object FullName
+
+# 3. Initialize shared external network and volumes
 docker network create shared-platform-net
 docker volume create tenant_nginx_conf
 docker volume create certbot_certs
 docker volume create certbot_webroot
 
-# 3. Build & start certificate-provisioner first
+docker ps -a
+docker images
+docker volume ls
+
+# 4. Build & start certificate-provisioner first
 cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\certificate-provisioner\certificate-provisioner
 docker compose up -d --build
 
-# 4. Build & start saas-stores (runs all 3 migrations + seed + webapp + worker + logging-api + nginx)
+# 5. Build & start saas-stores (runs all 3 migrations + seed + webapp + worker + logging-api + nginx)
 cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
 docker compose up -d --build
 
-# 5. Reload Nginx & verify container status and logs
+# 6. Reload Nginx & verify container status and logs
 docker exec saas-nginx nginx -s reload
 docker ps -a
 docker logs saas-db-migrator --tail 30
 
+# 7. Run these commands to confirm outbox-worker and logging-api initialized without runtime errors
+docker logs saas-outbox-worker --tail 15
+docker logs saas-logging-api --tail 15
 
-################################################################################
-################################################################################
-######### Run this PowerShell script as Administrator to automatically     #####
-######### Run this PowerShell script as Administrator to automatically     #####
-######### check your Windows hosts file and add 127.0.0.1 loopback         #####
-#########  entries only for the seed domains that aren't already mapped:   #####
-################################################################################
-################################################################################
-
+# 8. Run these commands to map your local domains in Windows
 $hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
 $domains = @("finearts.local", "lifestyles.local", "tenant1.local", "tenant2.local")
-
 $content = Get-Content -Path $hostsPath -Raw
-
 foreach ($domain in $domains) {
     if ($content -match "(?m)^\s*127\.0\.0\.1\s+.*\b$([regex]::Escape($domain))\b") {
         Write-Host "[OK] Already mapped: $domain" -ForegroundColor Green
@@ -116,22 +99,13 @@ foreach ($domain in $domains) {
     }
 }
 
-# Flush Windows DNS cache so the browser picks up changes immediately
 ipconfig /flushdns | Out-Null
 
-# Show all active .local entries in the hosts file to verify
 Select-String -Path $hostsPath -Pattern "\.local"
 
-
-################################################################################
-################################################################################
-############## ADD NEW TENANT HOST NAME IN WINDOWS 11 HOST FILE  ###############
-################################################################################
-################################################################################
-
+# Later, to map a new tenant host in Windows hosts file, run the following PowerShell script (replace "myshop.local" with your desired domain):
 $newDomain = "myshop.local"
 $hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
-
 if ((Get-Content $hostsPath -Raw) -notmatch "\b$([regex]::Escape($newDomain))\b") 
 {
     Add-Content -Path $hostsPath -Value "`r`n127.0.0.1 $newDomain"
