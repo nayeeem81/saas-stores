@@ -74,6 +74,10 @@ services:
       Provisioner__ApiKey: "${INTERNAL_API_KEY}"
     volumes:
       - ./logs/webapp:/app/Logs
+      - tenant_logos:/app/wwwroot/TenantLogos
+      - tenant_products:/app/wwwroot/TenantProducts
+      - tenant_admin_ads:/app/wwwroot/TenantAdminAds
+      - tenant_session_files:/app/wwwroot/TenantFileSessionRoot
     restart: unless-stopped
     networks:
       - shared-platform-net
@@ -151,6 +155,10 @@ services:
 
 volumes:
   sqlserver_data:
+  tenant_logos:
+  tenant_products:
+  tenant_admin_ads:
+  tenant_session_files:
   tenant_nginx_conf:
     external: true
   certbot_certs:

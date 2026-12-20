@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/dockerdeploy/">
+    <File Path="../../../Users/Naim/Downloads/certificate-provisioner.env.example" />
     <File Path=".dockerignore" />
     <File Path=".env" />
     <File Path="docker-compose.yml" />
