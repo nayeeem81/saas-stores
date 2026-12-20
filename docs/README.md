@@ -11,8 +11,8 @@
 
 - [Project Overview](#project-overview)
 - [Store Features](#store-features)
-- [Docker Deployment & Operations Runbook](docs/DEPLOYMENT.md)
-- [Middleware Pipeline & Tenant Isolation Architecture](docs/MIDDLEWARE_PIPELINE-v3.md)
+- [Docker Deployment & Operations Runbook](DEPLOYMENT.md)
+- [Middleware Pipeline & Tenant Isolation Architecture](MIDDLEWARE_PIPELINE-v3.md)
 - [Quick Start — Installation & Setup](#quick-start--installation--setup)
 - [Architecture & Tutorial Notes](#architecture--tutorial-notes)
 - [Progress & Timeline (Condensed)](#progress--timeline-condensed)
