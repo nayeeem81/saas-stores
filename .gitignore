@@ -376,3 +376,4 @@ FodyWeavers.xsd
 # Runtime tenant uploads & Docker log mounts
 Main.WebAppCore/wwwroot/TenantFileSessionRoot/
 logs/
+/Main.WebAppCore/README.md
