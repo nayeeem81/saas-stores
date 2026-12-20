@@ -3,7 +3,7 @@
 
 # Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
 
-[Deployment & Operations Runbook](docs/DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](docs/MIDDLEWARE_PIPELINE-v3.md) • [YouTube Playlist](https://youtube.com) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
+[Deployment & Operations Runbook](DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) • [YouTube Playlist](https://youtube.com) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
 
 
 
