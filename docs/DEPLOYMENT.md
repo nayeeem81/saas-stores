@@ -2,7 +2,7 @@
 
 ## 1. Architecture Overview
 
-The platform runs across two decoupled Docker Compose repositories connected via a shared Docker bridge network and external persistent volumes:
+The platform runs across two decoupled Docker Compose repositories connected via an external Docker bridge network and external persistent volumes:
 
 * **Shared Network:** `shared-platform-net`
 * **Shared External Volumes:**
@@ -15,7 +15,7 @@ The platform runs across two decoupled Docker Compose repositories connected via
   1. `sqlserver` (`saas-sqlserver`) — SQL Server 2022 (`port 1433`, persisted via `sqlserver_data`).
   2. `db-migrator` (`saas-db-migrator`) — One-shot container executing EF Core migration bundles (`/app/migrate-identity`, `/app/migrate-tenant`, `/app/migrate-log`) and database seeding (`--seed-only`).
   3. `dotnet-webapp` (`saas-dotnet-webapp`) — Multi-tenant .NET 8 storefront and admin web application (`port 8080`).
-  4. `outbox-worker` (`saas-outbox-worker`) — .NET 8 background service polling `LogDatabase.EmailOutboxMessages` every 30 seconds and sending emails via MailKit SMTP.
+  4. `outbox-worker` (`saas-outbox-worker`) — .NET 8 background service polling `LogDatabase.EmailOutboxMessages` every 30 seconds and sending emails via MailKit SMTP with retry tracking.
   5. `logging-api` (`saas-logging-api`) — .NET 8 logging API connected to `LogDatabase` (`port 8080`).
   6. `nginx` (`saas-nginx`) — Reverse proxy terminating HTTP (`80`) and HTTPS (`443`) and routing requests by tenant `Host` header.
 
@@ -26,8 +26,10 @@ The platform runs across two decoupled Docker Compose repositories connected via
 | DbContext | Target Database (`ENV`) | Migration Bundle | Tables & Responsibilities |
 | :--- | :--- | :--- | :--- |
 | `IdentityAppDbContext` | `IDENTITY_DB_NAME` (`IdentityDatabase`) | `/app/migrate-identity` | ASP.NET Identity users/roles, `Tenants`, `TenantThemes`, `TenantUserRoles`, `TenantInvitations`, `TenantSmtpServers`, `ApplicationUserRefreshTokens` |
-| `TenantDbContext` | `TENANT_DB_NAME` (`TenantDatabase`) | `/app/migrate-tenant` | Multi-tenant storefront data (`Pages`, `Panels`, `Posts`, `Products`, `ProductImageFiles`, `ProductComments`, `AdminPosts`, `AllowedValues`) |
-| `LogDbContext` | `LOG_DB_NAME` (`LogDatabase`) | `/app/migrate-log` | Operational logs & async outbox (`ExceptionLogs`, `EmailOutboxMessages`) |
+| `TenantDbContext` | `TENANT_DB_NAME` (`TenantDatabase`) | `/app/migrate-tenant` | Multi-tenant storefront data (`Pages`, `Panels`, `Posts`, `Products`, `ProductImageFiles`, `ProductComments`, `AdminPosts`, `AdminPostComments`, `AdminImageFiles`, `AllowedValues`) |
+| `LogDbContext` | `LOG_DB_NAME` (`LogDatabase`) | `/app/migrate-log` | Operational logs & async email outbox (`ExceptionLogs`, `EmailOutboxMessages`) |
+
+> **Background Worker Note:** `LogDbContext.ApplyBaseMetaData()` safely bypasses HTTP tenant metadata assignment when `_tenantSetter == null`, allowing `saas-outbox-worker` and `saas-logging-api` to update `LogDatabase` without a web request context while preserving original `MyTenantId` values.
 
 ---
 
@@ -68,7 +70,7 @@ CERTBOT_EMAIL=admin@yourdomain.com
 DOTNET_UPSTREAM=http://dotnet-webapp:8080
 ```
 
-> **Note:** Ensure `SMTP_SERVER` is set to `smtp.gmail.com` (not a web URL) and `INTERNAL_API_KEY` matches identically across both `.env` files.
+> **Important:** `SMTP_SERVER` must be the SMTP hostname (`smtp.gmail.com`), not a web URL (`https://gmail.com`), and `INTERNAL_API_KEY` must match identically across both `.env` files.
 
 ---
 
@@ -101,7 +103,7 @@ docker volume ls
 
 ## 5. Phase 2: Regenerating EF Core Migrations (CLI Workflow)
 
-> **Important:** Because the solution uses the XML-based `.slnx` format (`MultiTenantStoreSolution.slnx`), generate migrations via the `dotnet ef` CLI in PowerShell rather than Visual Studio Package Manager Console (`Add-Migration`), which can fail with a `FrameworkName` constructor error.
+> **Important:** Because the solution uses the XML-based `.slnx` format (`MultiTenantStoreSolution.slnx`), generate migrations via the `dotnet ef` CLI in PowerShell rather than Visual Studio Package Manager Console (`Add-Migration`), which throws a `FrameworkName` constructor error on `.slnx` files.
 
 ```powershell
 cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
@@ -129,7 +131,7 @@ dotnet ef migrations add InitialCreateLog1 `
   --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
 ```
 
-Verify that `Main.Infrastructure\Migrations` contains all 6 generated files (`*_InitialCreateIdentity1.cs`, `IdentityAppDbContextModelSnapshot.cs`, `*_InitialCreateTenant1.cs`, `TenantDbContextModelSnapshot.cs`, `*_InitialCreateLog1.cs`, and `LogDbContextModelSnapshot.cs`).
+Confirm that `Main.Infrastructure\Migrations` contains all 6 generated files (`*_InitialCreateIdentity1.cs`, `IdentityAppDbContextModelSnapshot.cs`, `*_InitialCreateTenant1.cs`, `TenantDbContextModelSnapshot.cs`, `*_InitialCreateLog1.cs`, and `LogDbContextModelSnapshot.cs`).
 
 ---
 
@@ -209,7 +211,7 @@ Serilog daily rolling logs are persisted on the host in isolated subfolders mapp
 
 ---
 
-## 8. Quick Troubleshooting & Production Notes
+## 8. Quick Troubleshooting & Production VM Checklist
 
 | Symptom / Requirement | Resolution |
 | :--- | :--- |
