@@ -8,6 +8,7 @@ public interface ITenantUserRepository
 
     Task<bool> ExistsAsync (Guid tenantId,string userId,CancellationToken ct = default);
 
-    Task<TenantUserRole?> GetByUserIdAsync (string userId,Guid tenantId,
-    CancellationToken ct = default);
+    Task<TenantUserRole?> GetByUserIdAsync (string userId,Guid tenantId,CancellationToken ct = default);
+
+    Task<Tenant?> GetOwnedTenantByUserIdAsync (string userId,CancellationToken ct = default);
 }

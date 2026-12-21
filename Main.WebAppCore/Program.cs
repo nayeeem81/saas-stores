@@ -1,6 +1,8 @@
 using Main.Common.Models;
 using Main.Infrastructure;
+using Main.Infrastructure.CrosscuttingServices;
 using Main.Infrastructure.DatabaseContext;
+using Main.Infrastructure.ICrosscuttingServices;
 using Main.Services;
 using Main.WebAppCore.DependentServices;
 using Main.WebAppCore.Middlewares;
@@ -59,6 +61,9 @@ _ = builder.Services.AddEmailService (builder.Configuration);
 _ = builder.Services.AddCustomLocalization ();
 _ = builder.Services.AddAuthorizations (builder.Configuration);
 _ = builder.Services.AddAuthentication (builder.Configuration);
+
+_ = builder.Services.AddHttpClient<ITenantProvisioningService,TenantProvisioningService> ();
+
 
 _ = builder.Services.AddWebOptimizer (pipeline =>
 {

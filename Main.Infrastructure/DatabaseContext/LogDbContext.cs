@@ -44,8 +44,8 @@ public class LogDbContext: DbContext
             _ = entity.Property (t => t.Body).IsRequired ();
             _ = entity.Property (t => t.CreatedOnUtc).IsRequired ();
             _ = entity.Property (t => t.RetryCount).IsRequired ();
+            _ = entity.Property (t => t.RetryCount).HasDefaultValue (0);
         });
-
     }
 
     private void ApplyBaseMetaData ()

@@ -36,6 +36,19 @@ Update-Database -Context Main.Infrastructure.DatabaseContext.TenantDbContext
 Update-Database -Context Main.Infrastructure.DatabaseContext.LogDbContext
 
 
+# 1.1. IdentityAppDbContext migration
+dotnet ef migrations add SyncIdentityAppModel
+  --context Main.Infrastructure.DatabaseContext.IdentityAppDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
+
+# 3.1. LogDbContext migration (creates EmailOutboxMessages & ExceptionLogs)
+dotnet ef migrations add AddEmailOutboxRetryCountDefault
+  --context Main.Infrastructure.DatabaseContext.LogDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
+
+
 namespace Main.Infrastructure.DatabaseContext;
 public class IdentityAppDbContext: IdentityDbContext<ApplicationUser>
 

@@ -75,8 +75,7 @@ namespace Lib.Store.Data.Infrastructure.Migrations.LogDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("RetryCount")
-                        .IsRequired()
+                    b.Property<int>("RetryCount")
                         .HasColumnType("int");
 
                     b.Property<string>("Subject")

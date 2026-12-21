@@ -45,8 +45,8 @@ public class EmailOutboxMessage: BaseEntity
         get; set;
     }
 
-    public int? RetryCount
+    public int RetryCount
     {
         get; set;
-    }
+    } = 0;
 }

@@ -31,10 +31,10 @@ public class Worker: BackgroundService
                 using var scope = _scopeFactory.CreateScope();
                 var dbContext = scope.ServiceProvider.GetRequiredService<LogDbContext>();
 
-                // 1. Get unsent emails that haven't exceeded 3 retries
                 var pendingEmails = await dbContext.EmailOutboxMessages
-                    .Where(e => e.ProcessedOnUtc == null && (e.RetryCount ?? 0) < 3)
+                    .Where(e => e.ProcessedOnUtc == null && e.RetryCount < 3)
                     .ToListAsync(stoppingToken);
+
 
                 if ( pendingEmails.Any () )
                 {
@@ -42,7 +42,8 @@ public class Worker: BackgroundService
 
                     foreach ( var email in pendingEmails )
                     {
-                        var (success,error) = await SendSmtpEmailAsync (email);
+                        (bool success,string? error) = await SendSmtpEmailAsync (email);
+
 
                         if ( success )
                         {
@@ -51,7 +52,8 @@ public class Worker: BackgroundService
                         }
                         else
                         {
-                            email.RetryCount = ( email.RetryCount ?? 0 ) + 1;
+                            email.RetryCount += 1;
+
                             email.Error = error;
                         }
                     }

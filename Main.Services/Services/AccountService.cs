@@ -1,5 +1,6 @@
 ﻿using DataTransferModel;
 using Main.Common;
+using Main.Infrastructure.ICrosscuttingServices;
 using Main.IRepository;
 using Main.Model.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -10,12 +11,14 @@ public class AccountService: IAccountService
     private readonly IApplicationUserRepository _userRepository;
     private readonly ITenantRepository _tenantRepository;
     private readonly ITenantUserRepository _tenantUserRepository;
+    private readonly ITenantProvisioningService _tenantProvisioningService;
 
-    public AccountService (IApplicationUserRepository userRepository,ITenantRepository tenantRepository,ITenantUserRepository tenantUserRepository)
+    public AccountService (IApplicationUserRepository userRepository,ITenantRepository tenantRepository,ITenantUserRepository tenantUserRepository,ITenantProvisioningService tenantProvisioningService)
     {
         _userRepository = userRepository;
         _tenantRepository = tenantRepository;
         _tenantUserRepository = tenantUserRepository;
+        _tenantProvisioningService = tenantProvisioningService;
     }
 
     public async Task<ApplicationUserDataModel?> GetApplicationUser (string email)
@@ -142,20 +145,32 @@ public class AccountService: IAccountService
         return applicationUserDataModel;
     }
 
-
     public async Task<bool> CompleteEmailVerification (string email,string token)
     {
-        var userIdentity = await _userRepository.FindByEmailAsync (email);
+        var userIdentity = await _userRepository.FindByEmailAsync(email);
 
         if ( userIdentity != null )
         {
-            bool result = await _userRepository.ConfirmEmailAsync (email,token);
+            bool result = await _userRepository.ConfirmEmailAsync(email, token);
+
+            if ( result && !string.IsNullOrWhiteSpace (userIdentity.Id) )
+            {
+                var ownedTenant = await _tenantUserRepository.GetOwnedTenantByUserIdAsync(userIdentity.Id);
+
+                if ( ownedTenant != null && !string.IsNullOrWhiteSpace (ownedTenant.Host) )
+                {
+                    _ = await _tenantProvisioningService.ProvisionTenantAsync (
+                        ownedTenant.Host,
+                        ownedTenant.TenantId.ToString ());
+                }
+            }
 
             return result;
         }
 
         return false;
     }
+
 
     public async Task<string> GetTenantUserRoleClaim (string email,Guid tenantId)
     {
