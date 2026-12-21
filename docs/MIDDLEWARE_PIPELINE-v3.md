@@ -288,5 +288,5 @@ During inspection of your middleware and service files, the following concrete i
    * `ResolveFromDomain` currently returns `segments[0]` directly without calling `RemoveResevedWord`, so a request to `www.tenant1.local` resolves `"www"` instead of `"tenant1"`. Calling `RemoveResevedWord` before returning `segments[0]` makes `www.` hosts resolve cleanly.
 5. **Production Flag in `RegisterDatabase.cs`:**
    * `EnableSensitiveDataLogging()` and `EnableDetailedErrors()` are currently enabled unconditionally on all three `DbContext` registrations. Wrapping them in an `if (isDevelopment)` check prevents SQL parameter values from appearing in production logs.
-6. **Persistent Docker Volume for `LocalStorageService`:**
+6. **Persistent Docker Volume for `LocalStorageService`: DONE**
    * Because `LocalStorageService` writes uploaded files to `/app/wwwroot/TenantLogos`, `TenantProducts`, `TenantAdminAds`, and `TenantFileSessionRoot`, mounting a named Docker volume (e.g., `tenant_uploads:/app/wwwroot/TenantLogos` or persisting `/app/wwwroot` upload folders) in `docker-compose.yml` ensures uploaded store images survive container rebuilds.
