@@ -3,7 +3,9 @@
 
 # Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
 
-[Deployment & Operations Runbook](DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) • [YouTube Playlist](https://youtube.com/playlist?list=PLIK1B9HNGKX8&si=erDzVLKgZ5jfU6WG) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
+# Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
+
+[Deployment & Operations Runbook](DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) • [Domain Models & Database Architecture](DOMAIN-MODELS.md) • [Authentication & Onboarding Runbook](AUTH-TESTING.md) • [YouTube Playlist](https://youtube.com) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
 
 
 
@@ -13,6 +15,8 @@
 - [Store Features](#store-features)
 - [Docker Deployment & Operations Runbook](DEPLOYMENT.md)
 - [Middleware Pipeline & Tenant Isolation Architecture](MIDDLEWARE_PIPELINE-v3.md)
+- [Domain Models & Database Architecture](DOMAIN-MODELS.md)
+- [Authentication & Onboarding Verification Runbook](AUTH-TESTING.md)
 - [Quick Start — Installation & Setup](#quick-start--installation--setup)
 - [Architecture & Tutorial Notes](#architecture--tutorial-notes)
 - [Progress & Timeline (Condensed)](#progress--timeline-condensed)
