@@ -18,4 +18,8 @@ public interface IPageRepository
 
     Task<bool> UpdatePage (Page page,List<Panel> listPanels);
 
+    Task<bool> CreateDefaultPagesForTenantAsync (Guid tenantId);
+
+    Task<bool> SeedDefaultPagesForTenantAsync (Guid tenantId);
+
 }

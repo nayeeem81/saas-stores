@@ -20,6 +20,9 @@ public class Tenant: RootBaseEntity
     public Tenant ()
     {
         TenantId = Guid.NewGuid ();
+        TenantCountry = Country.Bangladesh;
+        TenantContinent = "Asia";
+        IsActive = true;
     }
 
     [Key]
@@ -53,6 +56,16 @@ public class Tenant: RootBaseEntity
     }
 
     public string? SecretKey
+    {
+        get; set;
+    }
+
+    public string? CustomDomain
+    {
+        get; set;
+    }
+
+    public bool IsCustomDomainVerified
     {
         get; set;
     }

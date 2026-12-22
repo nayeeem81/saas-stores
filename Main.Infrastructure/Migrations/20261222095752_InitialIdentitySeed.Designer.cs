@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Lib.Store.Data.Infrastructure.Migrations
 {
     [DbContext(typeof(IdentityAppDbContext))]
-    [Migration("20261219171045_InitialCreateIdentity1")]
-    partial class InitialCreateIdentity1
+    [Migration("20261222095752_InitialIdentitySeed")]
+    partial class InitialIdentitySeed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -95,127 +95,145 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "00000003-0000-0000-0000-000000000000",
+                            Id = "00000005-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "7521b93c-db34-4a69-93b2-aba8b719ae1c",
+                            ConcurrencyStamp = "79c14529-1990-44f8-9e46-1cf370a5ea66",
                             Email = "admin@system.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAENpIxTjTjJQtkBRnWtE5H/NND+YY8BEZBVU/dU5sekgsVGMp7zWNYYzCUzC33um3GA==",
+                            NormalizedEmail = "ADMIN@SYSTEM.COM",
+                            NormalizedUserName = "ADMIN@SYSTEM.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKE0T8zlHIWLf79uEyW6zfIkfdMeQntyAjpBTJxXnHjb3vsS6Ejc5r7KMmZmn2dt0A==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "3b4cc424-4a3d-4042-9734-2dcf56f83a9d",
+                            SecurityStamp = "d6b94930-e3b6-43dd-85cc-63c3616cdc6d",
                             TwoFactorEnabled = false,
                             UserName = "admin@system.com"
                         },
                         new
                         {
-                            Id = "00000004-0000-0000-0000-000000000000",
+                            Id = "00000006-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b214ddb3-199b-4d63-a58f-3f538c207489",
+                            ConcurrencyStamp = "ea789cc4-9e18-45d6-9ee6-5dc03c929621",
                             Email = "tenant1.admin@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEF5OzyzVn26z+XBBXMb+IzYwvYDuKkRvJmk5Kb8zrJvUx1fY3oXH2S6bmyoZNkAs6g==",
+                            NormalizedEmail = "TENANT1.ADMIN@TEST.COM",
+                            NormalizedUserName = "TENANT1.ADMIN@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAENyfbRoqGNvNafqvYOgPXCapEM03ib/AbcEBVIidX0uu3wMXErMQYSI0W4QyofhoGw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "b7fdc6c8-243a-46cd-8f78-409b65a9abc6",
+                            SecurityStamp = "591c1591-69e4-45f5-b8ca-6762f46db623",
                             TwoFactorEnabled = false,
                             UserName = "tenant1.admin@test.com"
                         },
                         new
                         {
-                            Id = "00000005-0000-0000-0000-000000000000",
+                            Id = "00000007-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "4f06eba1-0128-4444-835a-4e652b438220",
+                            ConcurrencyStamp = "93f407b8-0c51-48a0-8894-bda3a41be680",
                             Email = "tenant1.manager@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEOnv8xLpJc10FnE1th/69OSOqZ8gSEe3gCedPHzjPrkYv7xBePPZhCQrx05o1Nx1zQ==",
+                            NormalizedEmail = "TENANT1.MANAGER@TEST.COM",
+                            NormalizedUserName = "TENANT1.MANAGER@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIkuft6+RzgAGjC6n+hmciV0IFcKybtuTxnZVj01w0LUS8tNeE/pHZyOBykdrwwawg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "7de819da-b6fd-4d4a-ada3-77b3538dacae",
+                            SecurityStamp = "bf75c1c0-470a-4cb2-b26c-9b1c4ec3cd52",
                             TwoFactorEnabled = false,
                             UserName = "tenant1.manager@test.com"
                         },
                         new
                         {
-                            Id = "00000006-0000-0000-0000-000000000000",
+                            Id = "00000008-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "28da74d1-1710-4e6b-86fa-45c5915dfd98",
+                            ConcurrencyStamp = "0b783476-2367-411c-ae6c-afcb1c660812",
                             Email = "tenant1.member@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEL06s85gaj/YETabGixY8D3cOQQZCzFhC3Xi/CvhwNcQe0S3LDomj6Zed5AwKBdt0g==",
+                            NormalizedEmail = "TENANT1.MEMBER@TEST.COM",
+                            NormalizedUserName = "TENANT1.MEMBER@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFhm8jN5NJxHNM+yW/IufXlk0ybeAVzNrhLpiHj4AjgRZZTK4x778GTq2y0TZh0ECg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "4f344595-c0f6-4da3-ac27-cd0b6e20a6d9",
+                            SecurityStamp = "c40c8771-0694-40ce-8206-b2a64194f231",
                             TwoFactorEnabled = false,
                             UserName = "tenant1.member@test.com"
                         },
                         new
                         {
-                            Id = "00000007-0000-0000-0000-000000000000",
+                            Id = "00000009-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "40f7962b-18e6-43f8-b7d5-7679a83214b3",
+                            ConcurrencyStamp = "8b06a931-4348-49fb-bfa4-68884cff516b",
                             Email = "tenant2.admin@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEBpE5RwUiy36pqsYjLot1feDGsfNXGWXkLFRPG0Eu9nn3ojcDzLuTc+/hKOJTljOFQ==",
+                            NormalizedEmail = "TENANT2.ADMIN@TEST.COM",
+                            NormalizedUserName = "TENANT2.ADMIN@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEM73UYuHRxc4GMnUAi0+GuJaXsbkqq2JP9rcItHEMQaQID+W/GmQJbnrDsNQV8JuqA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "a0f209e6-a637-4f46-a2ff-1016639bb774",
+                            SecurityStamp = "256c2631-87bd-4f62-b8cb-052682ba470e",
                             TwoFactorEnabled = false,
                             UserName = "tenant2.admin@test.com"
                         },
                         new
                         {
-                            Id = "00000008-0000-0000-0000-000000000000",
+                            Id = "0000000a-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "d2378285-72c8-43d6-aff9-3aaebfb86390",
+                            ConcurrencyStamp = "2a428d81-47f8-40d2-9bf2-93e595c1aeb9",
                             Email = "tenant2.manager@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEJHOCH1Nvz+24xgBgQPbY2PA8BxtR2/r8a16sJtWz1JrZvjmgAW1HC4JlErAL2NjgA==",
+                            NormalizedEmail = "TENANT2.MANAGER@TEST.COM",
+                            NormalizedUserName = "TENANT2.MANAGER@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHVmLfXsykRU/YnUUCFOLyr/PHj+bi3RL4hHNxco7/TtVwSMddT6BTHoKSpitAOMiQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "6267c477-11af-4406-96ea-4a68271a6d80",
+                            SecurityStamp = "00dc058c-957c-4480-a9a3-3c409e6598fb",
                             TwoFactorEnabled = false,
                             UserName = "tenant2.manager@test.com"
                         },
                         new
                         {
-                            Id = "00000009-0000-0000-0000-000000000000",
+                            Id = "0000000b-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "d34cec38-a03c-449c-9d4a-24f284cce883",
+                            ConcurrencyStamp = "2a6ca13f-b844-4588-b923-da26abdf5369",
                             Email = "tenant2.member@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAELEdAp490K5YLhmHNulgsFRK/NqhDs1aN7U0XlwC7dwXZfV47Cl5zwiwgrUy8XdaWg==",
+                            NormalizedEmail = "TENANT2.MEMBER@TEST.COM",
+                            NormalizedUserName = "TENANT2.MEMBER@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBNOFW1FqNy8SYbpUluggGcZHWBxHQBPlC7WVu1Zisfhb29RObolax23QAg3n8EX9A==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "fb873cdd-8742-4cc7-a6c8-fc5645de772e",
+                            SecurityStamp = "5db8bf92-5155-49ac-bdb3-13db1309b70d",
                             TwoFactorEnabled = false,
                             UserName = "tenant2.member@test.com"
                         },
                         new
                         {
-                            Id = "0000000a-0000-0000-0000-000000000000",
+                            Id = "0000000c-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "9dec212e-0c6c-474a-98bd-c0042c1e9a2b",
+                            ConcurrencyStamp = "b1833195-5a36-4fc7-ba1d-fc08fa0fb555",
                             Email = "finearts@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEHFJTYluQjWKLHtvFydAc6LPR8Ylq50Wi3H8wNMns3yVK6NQmpwAkV+FetWeizgVUw==",
+                            NormalizedEmail = "FINEARTS@TEST.COM",
+                            NormalizedUserName = "FINEARTS@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEN7GemJ2fAmem84Yj9EBezh9aX3ljQRtKfkMAPChvcX+oBY4Q4Zrqft2FUA+zhMbRQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "f483fc89-96b0-4617-8fb2-1e48e2b8d57b",
+                            SecurityStamp = "40dcefd0-e8f0-4035-bbc3-8dcb84dc36bd",
                             TwoFactorEnabled = false,
                             UserName = "finearts@test.com"
                         },
                         new
                         {
-                            Id = "0000000b-0000-0000-0000-000000000000",
+                            Id = "0000000d-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "9f49a3d6-9e5e-4833-a2c1-bf7b2bc841b8",
+                            ConcurrencyStamp = "b7ba4e81-0139-4b0e-80d4-845e0d5dcff1",
                             Email = "lifestyles@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEFsdIimOtPWkem+hgvlekFfzvlhFxjx5FkDnTU17KP2BObVNsKt5NvrUM4tLzOAs1Q==",
+                            NormalizedEmail = "LIFESTYLES@TEST.COM",
+                            NormalizedUserName = "LIFESTYLES@TEST.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEB/vVVmHdIOLIz8r9Pt13RJGGxhq28BfTpBY2rSZZex3IaytmqIHwzVFnpufatXAEg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "687bc5bf-d19b-449b-aeaa-4034c3ed9d27",
+                            SecurityStamp = "fccd8ac5-5a41-429a-8ecc-af017276ab79",
                             TwoFactorEnabled = false,
                             UserName = "lifestyles@test.com"
                         });
@@ -233,6 +251,9 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("CustomDomain")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("DeletedBy")
                         .HasColumnType("nvarchar(max)");
 
@@ -247,6 +268,9 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsCustomDomainVerified")
                         .HasColumnType("bit");
 
                     b.Property<string>("ModifiedBy")
@@ -278,47 +302,63 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            TenantId = new Guid("00000001-0000-0000-0000-000000000000"),
-                            Host = "tenant1",
+                            TenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            Host = "tenetors.com",
                             HostType = 1,
                             IsActive = true,
+                            IsCustomDomainVerified = false,
                             StoreType = 6,
                             TenantContinent = "Asia",
                             TenantCountry = 1,
-                            TenantName = "Tenant 1 (Finearts: Collections)"
+                            TenantName = "Tenetors Portal"
+                        },
+                        new
+                        {
+                            TenantId = new Guid("00000001-0000-0000-0000-000000000000"),
+                            Host = "tenant1",
+                            HostType = 2,
+                            IsActive = true,
+                            IsCustomDomainVerified = false,
+                            StoreType = 6,
+                            TenantContinent = "Asia",
+                            TenantCountry = 1,
+                            TenantName = "Tenant 1 Collections"
                         },
                         new
                         {
                             TenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             Host = "tenant2",
-                            HostType = 1,
+                            HostType = 2,
                             IsActive = true,
+                            IsCustomDomainVerified = false,
                             StoreType = 5,
                             TenantContinent = "Asia",
                             TenantCountry = 1,
-                            TenantName = "Tenant 2 (Finearts: Crafts)"
+                            TenantName = "Tenant 2 Crafts"
                         },
                         new
                         {
-                            TenantId = new Guid("00000011-0000-0000-0000-000000000000"),
+                            TenantId = new Guid("00000013-0000-0000-0000-000000000000"),
                             Host = "finearts",
-                            HostType = 1,
+                            HostType = 2,
                             IsActive = true,
+                            IsCustomDomainVerified = false,
                             StoreType = 2,
                             TenantContinent = "Asia",
                             TenantCountry = 1,
-                            TenantName = "Tenant 3 (Finearts: Arts)"
+                            TenantName = "Arts"
                         },
                         new
                         {
-                            TenantId = new Guid("00000012-0000-0000-0000-000000000000"),
+                            TenantId = new Guid("00000014-0000-0000-0000-000000000000"),
                             Host = "lifestyles",
-                            HostType = 1,
+                            HostType = 2,
                             IsActive = true,
+                            IsCustomDomainVerified = false,
                             StoreType = 1,
                             TenantContinent = "Asia",
                             TenantCountry = 1,
-                            TenantName = "Tenant 4 (LifeStyles)"
+                            TenantName = "LifeStyles"
                         });
                 });
 
@@ -528,13 +568,29 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("0000000f-0000-0000-0000-000000000000"),
+                            Id = new Guid("00000016-0000-0000-0000-000000000000"),
+                            BodyBackgroundColor = "",
+                            BodyColor = "",
+                            ButtonBGBorderColor = "",
+                            FontStack = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                            HeaderColor = "",
+                            IsActive = true,
+                            LogoColor = "",
+                            LogoRelativeFilePath = "~/favicon.ico",
+                            MenuBackgroundColor = "",
+                            MenuItemHoverBGColor = "",
+                            MenuItemHoverColor = "",
+                            TenantId = new Guid("00000015-0000-0000-0000-000000000000")
+                        },
+                        new
+                        {
+                            Id = new Guid("00000011-0000-0000-0000-000000000000"),
                             BodyBackgroundColor = "",
                             BodyColor = "",
                             ButtonBGBorderColor = "",
                             FontStack = "Garamond, Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, 'Times New Roman', serif",
                             HeaderColor = "",
-                            IsActive = false,
+                            IsActive = true,
                             LogoColor = "",
                             LogoRelativeFilePath = "~/favicon.ico",
                             MenuBackgroundColor = "",
@@ -544,19 +600,51 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("00000010-0000-0000-0000-000000000000"),
+                            Id = new Guid("00000012-0000-0000-0000-000000000000"),
                             BodyBackgroundColor = "",
                             BodyColor = "",
                             ButtonBGBorderColor = "",
                             FontStack = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
                             HeaderColor = "",
-                            IsActive = false,
+                            IsActive = true,
                             LogoColor = "",
                             LogoRelativeFilePath = "~/favicon.ico",
                             MenuBackgroundColor = "",
                             MenuItemHoverBGColor = "",
                             MenuItemHoverColor = "",
                             TenantId = new Guid("00000002-0000-0000-0000-000000000000")
+                        },
+                        new
+                        {
+                            Id = new Guid("00000017-0000-0000-0000-000000000000"),
+                            BodyBackgroundColor = "",
+                            BodyColor = "",
+                            ButtonBGBorderColor = "",
+                            FontStack = "Garamond, Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, 'Times New Roman', serif",
+                            HeaderColor = "",
+                            IsActive = true,
+                            LogoColor = "",
+                            LogoRelativeFilePath = "~/favicon.ico",
+                            MenuBackgroundColor = "",
+                            MenuItemHoverBGColor = "",
+                            MenuItemHoverColor = "",
+                            TenantId = new Guid("00000013-0000-0000-0000-000000000000")
+                        },
+                        new
+                        {
+                            Id = new Guid("00000018-0000-0000-0000-000000000000"),
+                            BodyBackgroundColor = "",
+                            BodyColor = "",
+                            ButtonBGBorderColor = "",
+                            FontStack = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                            HeaderColor = "",
+                            IsActive = true,
+                            LogoColor = "",
+                            LogoRelativeFilePath = "~/favicon.ico",
+                            MenuBackgroundColor = "",
+                            MenuItemHoverBGColor = "",
+                            MenuItemHoverColor = "",
+                            TenantId = new Guid("00000014-0000-0000-0000-000000000000")
                         });
                 });
 
@@ -617,12 +705,21 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
+                            TenantUserRoleId = 1,
+                            IsActive = true,
+                            TenantCountry = 1,
+                            TenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantRole = "Admin",
+                            UserId = "00000005-0000-0000-0000-000000000000"
+                        },
+                        new
+                        {
                             TenantUserRoleId = 2,
                             IsActive = true,
                             TenantCountry = 1,
                             TenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantRole = "Admin",
-                            UserId = "00000004-0000-0000-0000-000000000000"
+                            UserId = "00000006-0000-0000-0000-000000000000"
                         },
                         new
                         {
@@ -631,7 +728,7 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                             TenantCountry = 1,
                             TenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantRole = "Manager",
-                            UserId = "00000005-0000-0000-0000-000000000000"
+                            UserId = "00000007-0000-0000-0000-000000000000"
                         },
                         new
                         {
@@ -640,7 +737,7 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                             TenantCountry = 1,
                             TenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantRole = "Member",
-                            UserId = "00000006-0000-0000-0000-000000000000"
+                            UserId = "00000008-0000-0000-0000-000000000000"
                         },
                         new
                         {
@@ -649,7 +746,7 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                             TenantCountry = 1,
                             TenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantRole = "Admin",
-                            UserId = "00000007-0000-0000-0000-000000000000"
+                            UserId = "00000009-0000-0000-0000-000000000000"
                         },
                         new
                         {
@@ -658,7 +755,7 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                             TenantCountry = 1,
                             TenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantRole = "Manager",
-                            UserId = "00000008-0000-0000-0000-000000000000"
+                            UserId = "0000000a-0000-0000-0000-000000000000"
                         },
                         new
                         {
@@ -667,25 +764,25 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                             TenantCountry = 1,
                             TenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantRole = "Member",
-                            UserId = "00000009-0000-0000-0000-000000000000"
+                            UserId = "0000000b-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             TenantUserRoleId = 8,
                             IsActive = true,
                             TenantCountry = 1,
-                            TenantId = new Guid("00000011-0000-0000-0000-000000000000"),
+                            TenantId = new Guid("00000013-0000-0000-0000-000000000000"),
                             TenantRole = "Admin",
-                            UserId = "0000000a-0000-0000-0000-000000000000"
+                            UserId = "0000000c-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             TenantUserRoleId = 9,
                             IsActive = true,
                             TenantCountry = 1,
-                            TenantId = new Guid("00000012-0000-0000-0000-000000000000"),
+                            TenantId = new Guid("00000014-0000-0000-0000-000000000000"),
                             TenantRole = "Admin",
-                            UserId = "0000000b-0000-0000-0000-000000000000"
+                            UserId = "0000000d-0000-0000-0000-000000000000"
                         });
                 });
 
@@ -790,13 +887,13 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "00000013-0000-0000-0000-000000000000",
+                            Id = "00000003-0000-0000-0000-000000000000",
                             Name = "GlobalAdmin",
                             NormalizedName = "GLOBALADMIN"
                         },
                         new
                         {
-                            Id = "00000014-0000-0000-0000-000000000000",
+                            Id = "00000004-0000-0000-0000-000000000000",
                             Name = "User",
                             NormalizedName = "USER"
                         });
@@ -891,48 +988,48 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            UserId = "00000003-0000-0000-0000-000000000000",
-                            RoleId = "00000013-0000-0000-0000-000000000000"
-                        },
-                        new
-                        {
-                            UserId = "00000004-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
-                        },
-                        new
-                        {
                             UserId = "00000005-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
+                            RoleId = "00000003-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             UserId = "00000006-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
+                            RoleId = "00000004-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             UserId = "00000007-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
+                            RoleId = "00000004-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             UserId = "00000008-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
+                            RoleId = "00000004-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             UserId = "00000009-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
+                            RoleId = "00000004-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             UserId = "0000000a-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
+                            RoleId = "00000004-0000-0000-0000-000000000000"
                         },
                         new
                         {
                             UserId = "0000000b-0000-0000-0000-000000000000",
-                            RoleId = "00000014-0000-0000-0000-000000000000"
+                            RoleId = "00000004-0000-0000-0000-000000000000"
+                        },
+                        new
+                        {
+                            UserId = "0000000c-0000-0000-0000-000000000000",
+                            RoleId = "00000004-0000-0000-0000-000000000000"
+                        },
+                        new
+                        {
+                            UserId = "0000000d-0000-0000-0000-000000000000",
+                            RoleId = "00000004-0000-0000-0000-000000000000"
                         });
                 });
 

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Lib.Store.Data.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreateIdentity1 : Migration
+    public partial class InitialIdentitySeed : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -62,6 +62,8 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                     Host = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     StoreType = table.Column<int>(type: "int", nullable: false),
                     SecretKey = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CustomDomain = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    IsCustomDomainVerified = table.Column<bool>(type: "bit", nullable: false),
                     CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     DeletedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -368,8 +370,8 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "00000013-0000-0000-0000-000000000000", null, "GlobalAdmin", "GLOBALADMIN" },
-                    { "00000014-0000-0000-0000-000000000000", null, "User", "USER" }
+                    { "00000003-0000-0000-0000-000000000000", null, "GlobalAdmin", "GLOBALADMIN" },
+                    { "00000004-0000-0000-0000-000000000000", null, "User", "USER" }
                 });
 
             migrationBuilder.InsertData(
@@ -377,26 +379,27 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
                 values: new object[,]
                 {
-                    { "00000003-0000-0000-0000-000000000000", 0, "7521b93c-db34-4a69-93b2-aba8b719ae1c", "admin@system.com", true, false, null, null, null, "AQAAAAIAAYagAAAAENpIxTjTjJQtkBRnWtE5H/NND+YY8BEZBVU/dU5sekgsVGMp7zWNYYzCUzC33um3GA==", null, false, "3b4cc424-4a3d-4042-9734-2dcf56f83a9d", false, "admin@system.com" },
-                    { "00000004-0000-0000-0000-000000000000", 0, "b214ddb3-199b-4d63-a58f-3f538c207489", "tenant1.admin@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEF5OzyzVn26z+XBBXMb+IzYwvYDuKkRvJmk5Kb8zrJvUx1fY3oXH2S6bmyoZNkAs6g==", null, false, "b7fdc6c8-243a-46cd-8f78-409b65a9abc6", false, "tenant1.admin@test.com" },
-                    { "00000005-0000-0000-0000-000000000000", 0, "4f06eba1-0128-4444-835a-4e652b438220", "tenant1.manager@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOnv8xLpJc10FnE1th/69OSOqZ8gSEe3gCedPHzjPrkYv7xBePPZhCQrx05o1Nx1zQ==", null, false, "7de819da-b6fd-4d4a-ada3-77b3538dacae", false, "tenant1.manager@test.com" },
-                    { "00000006-0000-0000-0000-000000000000", 0, "28da74d1-1710-4e6b-86fa-45c5915dfd98", "tenant1.member@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEL06s85gaj/YETabGixY8D3cOQQZCzFhC3Xi/CvhwNcQe0S3LDomj6Zed5AwKBdt0g==", null, false, "4f344595-c0f6-4da3-ac27-cd0b6e20a6d9", false, "tenant1.member@test.com" },
-                    { "00000007-0000-0000-0000-000000000000", 0, "40f7962b-18e6-43f8-b7d5-7679a83214b3", "tenant2.admin@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEBpE5RwUiy36pqsYjLot1feDGsfNXGWXkLFRPG0Eu9nn3ojcDzLuTc+/hKOJTljOFQ==", null, false, "a0f209e6-a637-4f46-a2ff-1016639bb774", false, "tenant2.admin@test.com" },
-                    { "00000008-0000-0000-0000-000000000000", 0, "d2378285-72c8-43d6-aff9-3aaebfb86390", "tenant2.manager@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEJHOCH1Nvz+24xgBgQPbY2PA8BxtR2/r8a16sJtWz1JrZvjmgAW1HC4JlErAL2NjgA==", null, false, "6267c477-11af-4406-96ea-4a68271a6d80", false, "tenant2.manager@test.com" },
-                    { "00000009-0000-0000-0000-000000000000", 0, "d34cec38-a03c-449c-9d4a-24f284cce883", "tenant2.member@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAELEdAp490K5YLhmHNulgsFRK/NqhDs1aN7U0XlwC7dwXZfV47Cl5zwiwgrUy8XdaWg==", null, false, "fb873cdd-8742-4cc7-a6c8-fc5645de772e", false, "tenant2.member@test.com" },
-                    { "0000000a-0000-0000-0000-000000000000", 0, "9dec212e-0c6c-474a-98bd-c0042c1e9a2b", "finearts@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEHFJTYluQjWKLHtvFydAc6LPR8Ylq50Wi3H8wNMns3yVK6NQmpwAkV+FetWeizgVUw==", null, false, "f483fc89-96b0-4617-8fb2-1e48e2b8d57b", false, "finearts@test.com" },
-                    { "0000000b-0000-0000-0000-000000000000", 0, "9f49a3d6-9e5e-4833-a2c1-bf7b2bc841b8", "lifestyles@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEFsdIimOtPWkem+hgvlekFfzvlhFxjx5FkDnTU17KP2BObVNsKt5NvrUM4tLzOAs1Q==", null, false, "687bc5bf-d19b-449b-aeaa-4034c3ed9d27", false, "lifestyles@test.com" }
+                    { "00000005-0000-0000-0000-000000000000", 0, "79c14529-1990-44f8-9e46-1cf370a5ea66", "admin@system.com", true, false, null, "ADMIN@SYSTEM.COM", "ADMIN@SYSTEM.COM", "AQAAAAIAAYagAAAAEKE0T8zlHIWLf79uEyW6zfIkfdMeQntyAjpBTJxXnHjb3vsS6Ejc5r7KMmZmn2dt0A==", null, false, "d6b94930-e3b6-43dd-85cc-63c3616cdc6d", false, "admin@system.com" },
+                    { "00000006-0000-0000-0000-000000000000", 0, "ea789cc4-9e18-45d6-9ee6-5dc03c929621", "tenant1.admin@test.com", true, false, null, "TENANT1.ADMIN@TEST.COM", "TENANT1.ADMIN@TEST.COM", "AQAAAAIAAYagAAAAENyfbRoqGNvNafqvYOgPXCapEM03ib/AbcEBVIidX0uu3wMXErMQYSI0W4QyofhoGw==", null, false, "591c1591-69e4-45f5-b8ca-6762f46db623", false, "tenant1.admin@test.com" },
+                    { "00000007-0000-0000-0000-000000000000", 0, "93f407b8-0c51-48a0-8894-bda3a41be680", "tenant1.manager@test.com", true, false, null, "TENANT1.MANAGER@TEST.COM", "TENANT1.MANAGER@TEST.COM", "AQAAAAIAAYagAAAAEIkuft6+RzgAGjC6n+hmciV0IFcKybtuTxnZVj01w0LUS8tNeE/pHZyOBykdrwwawg==", null, false, "bf75c1c0-470a-4cb2-b26c-9b1c4ec3cd52", false, "tenant1.manager@test.com" },
+                    { "00000008-0000-0000-0000-000000000000", 0, "0b783476-2367-411c-ae6c-afcb1c660812", "tenant1.member@test.com", true, false, null, "TENANT1.MEMBER@TEST.COM", "TENANT1.MEMBER@TEST.COM", "AQAAAAIAAYagAAAAEFhm8jN5NJxHNM+yW/IufXlk0ybeAVzNrhLpiHj4AjgRZZTK4x778GTq2y0TZh0ECg==", null, false, "c40c8771-0694-40ce-8206-b2a64194f231", false, "tenant1.member@test.com" },
+                    { "00000009-0000-0000-0000-000000000000", 0, "8b06a931-4348-49fb-bfa4-68884cff516b", "tenant2.admin@test.com", true, false, null, "TENANT2.ADMIN@TEST.COM", "TENANT2.ADMIN@TEST.COM", "AQAAAAIAAYagAAAAEM73UYuHRxc4GMnUAi0+GuJaXsbkqq2JP9rcItHEMQaQID+W/GmQJbnrDsNQV8JuqA==", null, false, "256c2631-87bd-4f62-b8cb-052682ba470e", false, "tenant2.admin@test.com" },
+                    { "0000000a-0000-0000-0000-000000000000", 0, "2a428d81-47f8-40d2-9bf2-93e595c1aeb9", "tenant2.manager@test.com", true, false, null, "TENANT2.MANAGER@TEST.COM", "TENANT2.MANAGER@TEST.COM", "AQAAAAIAAYagAAAAEHVmLfXsykRU/YnUUCFOLyr/PHj+bi3RL4hHNxco7/TtVwSMddT6BTHoKSpitAOMiQ==", null, false, "00dc058c-957c-4480-a9a3-3c409e6598fb", false, "tenant2.manager@test.com" },
+                    { "0000000b-0000-0000-0000-000000000000", 0, "2a6ca13f-b844-4588-b923-da26abdf5369", "tenant2.member@test.com", true, false, null, "TENANT2.MEMBER@TEST.COM", "TENANT2.MEMBER@TEST.COM", "AQAAAAIAAYagAAAAEBNOFW1FqNy8SYbpUluggGcZHWBxHQBPlC7WVu1Zisfhb29RObolax23QAg3n8EX9A==", null, false, "5db8bf92-5155-49ac-bdb3-13db1309b70d", false, "tenant2.member@test.com" },
+                    { "0000000c-0000-0000-0000-000000000000", 0, "b1833195-5a36-4fc7-ba1d-fc08fa0fb555", "finearts@test.com", true, false, null, "FINEARTS@TEST.COM", "FINEARTS@TEST.COM", "AQAAAAIAAYagAAAAEN7GemJ2fAmem84Yj9EBezh9aX3ljQRtKfkMAPChvcX+oBY4Q4Zrqft2FUA+zhMbRQ==", null, false, "40dcefd0-e8f0-4035-bbc3-8dcb84dc36bd", false, "finearts@test.com" },
+                    { "0000000d-0000-0000-0000-000000000000", 0, "b7ba4e81-0139-4b0e-80d4-845e0d5dcff1", "lifestyles@test.com", true, false, null, "LIFESTYLES@TEST.COM", "LIFESTYLES@TEST.COM", "AQAAAAIAAYagAAAAEB/vVVmHdIOLIz8r9Pt13RJGGxhq28BfTpBY2rSZZex3IaytmqIHwzVFnpufatXAEg==", null, false, "fccd8ac5-5a41-429a-8ecc-af017276ab79", false, "lifestyles@test.com" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Tenants",
-                columns: new[] { "TenantId", "CreatedBy", "CreatedDate", "DeletedBy", "DeletedDate", "Host", "HostType", "IsActive", "ModifiedBy", "ModifiedDate", "SecretKey", "StoreType", "TenantContinent", "TenantCountry", "TenantName" },
+                columns: new[] { "TenantId", "CreatedBy", "CreatedDate", "CustomDomain", "DeletedBy", "DeletedDate", "Host", "HostType", "IsActive", "IsCustomDomainVerified", "ModifiedBy", "ModifiedDate", "SecretKey", "StoreType", "TenantContinent", "TenantCountry", "TenantName" },
                 values: new object[,]
                 {
-                    { new Guid("00000001-0000-0000-0000-000000000000"), null, null, null, null, "tenant1", 1, true, null, null, null, 6, "Asia", 1, "Tenant 1 (Finearts: Collections)" },
-                    { new Guid("00000002-0000-0000-0000-000000000000"), null, null, null, null, "tenant2", 1, true, null, null, null, 5, "Asia", 1, "Tenant 2 (Finearts: Crafts)" },
-                    { new Guid("00000011-0000-0000-0000-000000000000"), null, null, null, null, "finearts", 1, true, null, null, null, 2, "Asia", 1, "Tenant 3 (Finearts: Arts)" },
-                    { new Guid("00000012-0000-0000-0000-000000000000"), null, null, null, null, "lifestyles", 1, true, null, null, null, 1, "Asia", 1, "Tenant 4 (LifeStyles)" }
+                    { new Guid("00000001-0000-0000-0000-000000000000"), null, null, null, null, null, "tenant1", 2, true, false, null, null, null, 6, "Asia", 1, "Tenant 1 Collections" },
+                    { new Guid("00000002-0000-0000-0000-000000000000"), null, null, null, null, null, "tenant2", 2, true, false, null, null, null, 5, "Asia", 1, "Tenant 2 Crafts" },
+                    { new Guid("00000013-0000-0000-0000-000000000000"), null, null, null, null, null, "finearts", 2, true, false, null, null, null, 2, "Asia", 1, "Arts" },
+                    { new Guid("00000014-0000-0000-0000-000000000000"), null, null, null, null, null, "lifestyles", 2, true, false, null, null, null, 1, "Asia", 1, "LifeStyles" },
+                    { new Guid("00000015-0000-0000-0000-000000000000"), null, null, null, null, null, "tenetors.com", 1, true, false, null, null, null, 6, "Asia", 1, "Tenetors Portal" }
                 });
 
             migrationBuilder.InsertData(
@@ -404,15 +407,15 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                 columns: new[] { "RoleId", "UserId" },
                 values: new object[,]
                 {
-                    { "00000013-0000-0000-0000-000000000000", "00000003-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "00000004-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "00000005-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "00000006-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "00000007-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "00000008-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "00000009-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "0000000a-0000-0000-0000-000000000000" },
-                    { "00000014-0000-0000-0000-000000000000", "0000000b-0000-0000-0000-000000000000" }
+                    { "00000003-0000-0000-0000-000000000000", "00000005-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "00000006-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "00000007-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "00000008-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "00000009-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "0000000a-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "0000000b-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "0000000c-0000-0000-0000-000000000000" },
+                    { "00000004-0000-0000-0000-000000000000", "0000000d-0000-0000-0000-000000000000" }
                 });
 
             migrationBuilder.InsertData(
@@ -420,8 +423,11 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                 columns: new[] { "Id", "BodyBackgroundColor", "BodyColor", "ButtonBGBorderColor", "CreatedBy", "CreatedDate", "DeletedBy", "DeletedDate", "FontStack", "HeaderColor", "IsActive", "LogoColor", "LogoRelativeFilePath", "MenuBackgroundColor", "MenuItemHoverBGColor", "MenuItemHoverColor", "ModifiedBy", "ModifiedDate", "TenantContinent", "TenantCountry", "TenantId" },
                 values: new object[,]
                 {
-                    { new Guid("0000000f-0000-0000-0000-000000000000"), "", "", "", null, null, null, null, "Garamond, Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, 'Times New Roman', serif", "", false, "", "~/favicon.ico", "", "", "", null, null, null, null, new Guid("00000001-0000-0000-0000-000000000000") },
-                    { new Guid("00000010-0000-0000-0000-000000000000"), "", "", "", null, null, null, null, "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif", "", false, "", "~/favicon.ico", "", "", "", null, null, null, null, new Guid("00000002-0000-0000-0000-000000000000") }
+                    { new Guid("00000011-0000-0000-0000-000000000000"), "", "", "", null, null, null, null, "Garamond, Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, 'Times New Roman', serif", "", true, "", "~/favicon.ico", "", "", "", null, null, null, null, new Guid("00000001-0000-0000-0000-000000000000") },
+                    { new Guid("00000012-0000-0000-0000-000000000000"), "", "", "", null, null, null, null, "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif", "", true, "", "~/favicon.ico", "", "", "", null, null, null, null, new Guid("00000002-0000-0000-0000-000000000000") },
+                    { new Guid("00000016-0000-0000-0000-000000000000"), "", "", "", null, null, null, null, "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif", "", true, "", "~/favicon.ico", "", "", "", null, null, null, null, new Guid("00000015-0000-0000-0000-000000000000") },
+                    { new Guid("00000017-0000-0000-0000-000000000000"), "", "", "", null, null, null, null, "Garamond, Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, 'Times New Roman', serif", "", true, "", "~/favicon.ico", "", "", "", null, null, null, null, new Guid("00000013-0000-0000-0000-000000000000") },
+                    { new Guid("00000018-0000-0000-0000-000000000000"), "", "", "", null, null, null, null, "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif", "", true, "", "~/favicon.ico", "", "", "", null, null, null, null, new Guid("00000014-0000-0000-0000-000000000000") }
                 });
 
             migrationBuilder.InsertData(
@@ -429,14 +435,15 @@ namespace Lib.Store.Data.Infrastructure.Migrations
                 columns: new[] { "TenantUserRoleId", "CreatedBy", "CreatedDate", "DeletedBy", "DeletedDate", "IsActive", "ModifiedBy", "ModifiedDate", "TenantContinent", "TenantCountry", "TenantId", "TenantRole", "UserId" },
                 values: new object[,]
                 {
-                    { 2, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Admin", "00000004-0000-0000-0000-000000000000" },
-                    { 3, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Manager", "00000005-0000-0000-0000-000000000000" },
-                    { 4, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Member", "00000006-0000-0000-0000-000000000000" },
-                    { 5, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Admin", "00000007-0000-0000-0000-000000000000" },
-                    { 6, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Manager", "00000008-0000-0000-0000-000000000000" },
-                    { 7, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Member", "00000009-0000-0000-0000-000000000000" },
-                    { 8, null, null, null, null, true, null, null, null, 1, new Guid("00000011-0000-0000-0000-000000000000"), "Admin", "0000000a-0000-0000-0000-000000000000" },
-                    { 9, null, null, null, null, true, null, null, null, 1, new Guid("00000012-0000-0000-0000-000000000000"), "Admin", "0000000b-0000-0000-0000-000000000000" }
+                    { 1, null, null, null, null, true, null, null, null, 1, new Guid("00000015-0000-0000-0000-000000000000"), "Admin", "00000005-0000-0000-0000-000000000000" },
+                    { 2, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Admin", "00000006-0000-0000-0000-000000000000" },
+                    { 3, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Manager", "00000007-0000-0000-0000-000000000000" },
+                    { 4, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Member", "00000008-0000-0000-0000-000000000000" },
+                    { 5, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Admin", "00000009-0000-0000-0000-000000000000" },
+                    { 6, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Manager", "0000000a-0000-0000-0000-000000000000" },
+                    { 7, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Member", "0000000b-0000-0000-0000-000000000000" },
+                    { 8, null, null, null, null, true, null, null, null, 1, new Guid("00000013-0000-0000-0000-000000000000"), "Admin", "0000000c-0000-0000-0000-000000000000" },
+                    { 9, null, null, null, null, true, null, null, null, 1, new Guid("00000014-0000-0000-0000-000000000000"), "Admin", "0000000d-0000-0000-0000-000000000000" }
                 });
 
             migrationBuilder.CreateIndex(

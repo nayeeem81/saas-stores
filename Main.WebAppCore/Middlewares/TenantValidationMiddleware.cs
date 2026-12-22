@@ -10,13 +10,13 @@ public class TenantValidationMiddleware
 
     public async Task InvokeAsync (HttpContext context)
     {
-        if ( context.User.Identity?.IsAuthenticated == true )
+        if ( context.User.Identity?.IsAuthenticated == true && !context.User.IsInRole ("GlobalAdmin") )
         {
-            // Verify token tenant claims match the active routing tenant frame
             var tokenTenantId = context.User.FindFirst("TenantId")?.Value;
             var tenantSetter = context.RequestServices.GetRequiredService<ITenantSetter>();
 
-            if ( tokenTenantId != tenantSetter.ResolvedTenantId.ToString () )
+            if ( tenantSetter.ResolvedTenantId != Guid.Empty &&
+                !string.Equals (tokenTenantId,tenantSetter.ResolvedTenantId.ToString (),StringComparison.OrdinalIgnoreCase) )
             {
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
                 await context.Response.WriteAsync ("Cross-tenant identity access denied.");
@@ -26,4 +26,5 @@ public class TenantValidationMiddleware
 
         await _next (context);
     }
+
 }

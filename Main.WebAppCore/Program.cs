@@ -6,18 +6,15 @@ using Main.Infrastructure.ICrosscuttingServices;
 using Main.Services;
 using Main.WebAppCore.DependentServices;
 using Main.WebAppCore.Middlewares;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.HttpOverrides;
 using ResourceLibrary.Resources;
 using Serilog;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-// Add this line to register the missing service:
 builder.Services.AddSingleton<Microsoft.AspNetCore.Mvc.Infrastructure.IActionContextAccessor,
     Microsoft.AspNetCore.Mvc.Infrastructure.ActionContextAccessor> ();
-
-// Existing configuration...
-_ = builder.Services.AddControllersWithViews ();
 
 if ( Environment.GetEnvironmentVariable ("DOTNET_RUNNING_IN_CONTAINER") != "true" )
 {
@@ -27,9 +24,7 @@ if ( Environment.GetEnvironmentVariable ("DOTNET_RUNNING_IN_CONTAINER") != "true
     });
 }
 
-// Corrected syntax using .Get<T>()
 AppSettings.Current = builder.Configuration.GetSection ("MyAppSettings").Get<ConfigurationSettings> ()!;
-
 
 _ = builder.Services.AddHttpContextAccessor ();
 _ = builder.Services.AddDistributedMemoryCache ();
@@ -37,8 +32,15 @@ _ = builder.Services.AddDistributedMemoryCache ();
 _ = builder.Services.AddSession (options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes (30);
+    options.Cookie.Name = ".AspNetCore.Session";
+    options.Cookie.Path = "/";
     options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.Lax;
 });
+
+
 
 _ = builder.Services.AddScoped<ITenantSetter,ResolvedTenantSetter> ();
 _ = builder.Services.AddScoped<IStorageService,LocalStorageService> ();
@@ -56,6 +58,7 @@ _ = builder.Services.AddDatabaseDeveloperPageExceptionFilter ();
 
 _ = builder.Services.AddAntiforgery ();
 _ = builder.Services.ConfigureOptions<TenantAntiforgeryOptionMiddleware> ();
+_ = builder.Services.AddSingleton<IAntiforgeryAdditionalDataProvider,TenantAntiforgeryDataProvider> ();
 
 _ = builder.Services.AddEmailService (builder.Configuration);
 _ = builder.Services.AddCustomLocalization ();
@@ -64,15 +67,12 @@ _ = builder.Services.AddAuthentication (builder.Configuration);
 
 _ = builder.Services.AddHttpClient<ITenantProvisioningService,TenantProvisioningService> ();
 
-
 _ = builder.Services.AddWebOptimizer (pipeline =>
 {
     _ = pipeline.CompileLessFiles ();
 });
 
-_ = builder.Services.AddControllersWithViews ();
-
-_ = builder.Services.AddControllers (options =>
+_ = builder.Services.AddControllersWithViews (options =>
 {
     options.Filters.Add (new Microsoft.AspNetCore.Mvc.AutoValidateAntiforgeryTokenAttribute ());
 });
@@ -87,27 +87,24 @@ if ( args.Contains ("--seed-only") )
     return;
 }
 
-
 var forwardedHeadersOptions = new ForwardedHeadersOptions
 {
     ForwardedHeaders =
-            ForwardedHeaders.XForwardedFor |
-            ForwardedHeaders.XForwardedHost |
-            ForwardedHeaders.XForwardedProto
+        ForwardedHeaders.XForwardedFor |
+        ForwardedHeaders.XForwardedHost |
+        ForwardedHeaders.XForwardedProto
 };
 
 forwardedHeadersOptions.AllowedHosts.Clear ();
-
 forwardedHeadersOptions.KnownNetworks.Clear ();
-
 forwardedHeadersOptions.KnownProxies.Clear ();
 
 _ = app.UseForwardedHeaders (forwardedHeadersOptions);
 
-// Tenancy Context Extraction (Saves TenantId to HttpContext.Items)
+// 1. Tenancy Context Extraction (Saves TenantId to HttpContext.Items & ITenantSetter)
 _ = app.UseMiddleware<TenantResolverMiddleware> ();
 
-// RUNS SECOND: Reads the resolved tenant from HttpContext.Items and measures performance
+// 2. Reads the resolved tenant from HttpContext.Items and measures performance
 app.UseMiddleware<TenantLoggingMiddleware> ();
 
 if ( app.Environment.IsDevelopment () )
@@ -120,9 +117,6 @@ else
     _ = app.UseMiddleware<GlobalExceptionHandlingMiddleware> ();
 }
 
-//_ = app.UseMiddleware<GlobalExceptionHandlingMiddleware> ();
-
-// Error handling must sit at the absolute top to catch failures down the line
 _ = app.UseStatusCodePages ();
 
 if ( Environment.GetEnvironmentVariable ("DOTNET_RUNNING_IN_CONTAINER") != "true" )
@@ -130,41 +124,36 @@ if ( Environment.GetEnvironmentVariable ("DOTNET_RUNNING_IN_CONTAINER") != "true
     _ = app.UseHttpsRedirection ();
 }
 
-
-// Global CORS policy (Must be evaluated BEFORE static files and routing)
+// 3. Global CORS policy (Evaluated BEFORE static files and routing)
 _ = app.UseCors ();
 
-// Static Assets Optimization Compiler & Handlers (Bypass tenancy/session overhead)
+// 4. Static Assets Optimization Compiler & Handlers
 _ = app.UseWebOptimizer ();
 _ = app.UseStaticFiles ();
 
-// Multi-Tenant Boundary Identification Routing
+// 5. Multi-Tenant Boundary Identification Routing
 _ = app.UseRouting ();
 
-// Session Management Configuration (Tenant-Scoped Setup)
-_ = app.UseMiddleware<TenantSessionMiddleware> ();
 _ = app.UseSession ();
 
 _ = app.UseCustomLocalization ();
 
-// Step 2: Intercept expired tokens and rotate them
+// 7. Intercept expired tokens and rotate them
 _ = app.UseMiddleware<TokenRefreshMiddleware> ();
 
-// Step 3: Authenticate the user (Unpacks the valid JWT into context.User)
+// 8. Authenticate the user (Unpacks the valid JWT into context.User)
 _ = app.UseAuthentication ();
 
-// Step 4: Validate cross-tenant access (Your TenantValidationMiddleware runs safely here!)
+// 9. Validate cross-tenant access
 _ = app.UseMiddleware<TenantValidationMiddleware> ();
 
-// Step 5: Authorize roles and handle antiforgery
+// 10. Authorize roles and handle antiforgery
 _ = app.UseAuthorization ();
-
 _ = app.UseAntiforgery ();
 
-// 10. Data Storage & Output Optimization Pools
+// 11. Output Cache & Endpoint Mappings
 _ = app.UseOutputCache ();
 
-// 11. Endpoint Mappings
 _ = app.MapControllers ();
 
 _ = app.MapControllerRoute (
@@ -174,6 +163,5 @@ _ = app.MapControllerRoute (
 _ = app.MapControllerRoute (
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-
 
 await app.RunAsync ();

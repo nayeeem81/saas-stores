@@ -24,6 +24,31 @@ dotnet ef migrations add InitialCreateLog1 `
   --context Main.Infrastructure.DatabaseContext.LogDbContext `
   --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
   --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
+
+#####################################################################################################
+
+$hostsPath = "C:\Windows\System32\drivers\etc\hosts"
+$cleanLines = Get-Content $hostsPath | Where-Object { $_ -notmatch "https://" }
+Set-Content -Path $hostsPath -Value $cleanLines
+Add-Content -Path $hostsPath -Value "`n127.0.0.1 tenetors.com https://tenetors.com https://tenetors.com https://tenetors.com https://tenetors.com https://tenetors.com"
+
+
+$hostsPath = "C:\Windows\System32\drivers\etc\hosts"
+$cleanLines = Get-Content $hostsPath | Where-Object { $_ -notmatch "https://" }
+Set-Content -Path $hostsPath -Value $cleanLines
+$entry = "`n127.0.0.1 {0} www.{0} tenant1.{0} tenant2.{0} finearts.{0} lifestyles.{0}" -f "tenetors.com"
+Add-Content -Path $hostsPath -Value $entry
+Get-Content $hostsPath -Tail 3
+
+
+docker exec saas-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "StrongPassword!123" -C -Q "IF DB_ID('IdentityDatabase') IS NOT NULL BEGIN ALTER DATABASE [IdentityDatabase] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [IdentityDatabase]; END; IF DB_ID('CloneTenantDatabase') IS NOT NULL BEGIN ALTER DATABASE [CloneTenantDatabase] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [CloneTenantDatabase]; END; IF DB_ID('LogDatabase') IS NOT NULL BEGIN ALTER DATABASE [LogDatabase] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [LogDatabase]; END;"
+
+docker compose build --no-cache db-migrator dotnet-webapp outbox-worker
+docker compose up db-migrator
+docker compose up -d dotnet-webapp outbox-worker
+docker restart saas-nginx
+
+
 ############################# STATE ZERO IN DOCKER #####################################################
 
 # 1. Stop and remove saas-stores stack (containers, local volumes, and images)

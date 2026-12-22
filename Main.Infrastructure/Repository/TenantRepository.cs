@@ -17,7 +17,7 @@ public class TenantRepository: ITenantRepository
     public async Task<Tenant?> FindHostAsync (string hostName)
     {
         Tenant? tenant = await _tenantContext.Tenants
-            .FirstOrDefaultAsync<Tenant> ( a => a.Host.ToLower() == hostName.ToString ());
+            .FirstOrDefaultAsync<Tenant> (t => t.IsActive && (t.Host == hostName || (t.IsCustomDomainVerified && t.CustomDomain == hostName)));
 
         return tenant;
     }

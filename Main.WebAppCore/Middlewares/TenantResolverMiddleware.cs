@@ -15,28 +15,17 @@ public class TenantResolverMiddleware
         _next = next;
     }
 
-    public async Task InvokeAsync
-    (HttpContext context,
-    ITenantSetter tenantSetter,
-    ITenancyService tenancyService,
-    IThemeService themeService,
-    IMemoryCache memoryCache,
-    ILogger<TenantResolverMiddleware> logger)
+    public async Task InvokeAsync (
+        HttpContext context,
+        ITenantSetter tenantSetter,
+        ITenancyService tenancyService,
+        IThemeService themeService,
+        IMemoryCache memoryCache,
+        ILogger<TenantResolverMiddleware> logger)
     {
-        TenantDataModel? resolvedTenant
-        = await TenantResolutionExtensions.TryResolveTenantAsync
-        ( context, tenancyService, memoryCache );
-
-        TenantThemeModel? tenantTheme =
-            await memoryCache.GetOrCreateAsync($"tenanttheme_{resolvedTenant?.ResolvedTenantId}", async entry =>
-            {
-                _ =  entry.SetSize(1);
-                _ =  entry.SetSlidingExpiration(new System.TimeSpan(600));
-                _ =  entry.SetAbsoluteExpiration(new System.TimeSpan(600));
-
-                return await themeService.GetThemeByTenantAsync( resolvedTenant?.ResolvedTenantId ?? Guid.Empty );
-            });
-
+        TenantDataModel? resolvedTenant =
+            await TenantResolutionExtensions.TryResolveTenantAsync(
+                context, tenancyService, memoryCache);
 
         if ( resolvedTenant != null )
         {
@@ -46,13 +35,23 @@ public class TenantResolverMiddleware
             tenantSetter.CurrentTenant.StoreType = resolvedTenant.StoreType;
             context.Items["TenantId"] = resolvedTenant.ResolvedTenantId;
 
+            TenantThemeModel? tenantTheme =
+                await memoryCache.GetOrCreateAsync($"tenanttheme_{resolvedTenant.ResolvedTenantId}", async entry =>
+                {
+                    _ = entry.SetSize(1);
+                    _ = entry.SetSlidingExpiration(TimeSpan.FromMinutes(10));
+                    _ = entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
+
+                    return await themeService.GetThemeByTenantAsync(resolvedTenant.ResolvedTenantId);
+                });
+
             if ( tenantTheme == null )
             {
                 tenantSetter.CurrentTenant.TenantThemeModel = new TenantThemeModel ()
                 {
                     Default = true,
-                    FontStack = tenantTheme?.FontStack ?? "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-                    LogoRelativeFilePath = tenantTheme?.LogoRelativeFilePath ?? ""
+                    FontStack = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                    LogoRelativeFilePath = "~/favicon.ico"
                 };
             }
             else
@@ -64,4 +63,3 @@ public class TenantResolverMiddleware
         await _next (context);
     }
 }
-

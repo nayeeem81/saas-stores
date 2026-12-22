@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Lib.Store.Data.Infrastructure.Migrations.TenantDb
 {
     [DbContext(typeof(TenantDbContext))]
-    [Migration("20261219171102_InitialCreateTenant1")]
-    partial class InitialCreateTenant1
+    [Migration("20261222095818_InitialTenantSeed")]
+    partial class InitialTenantSeed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -202,6 +202,198 @@ namespace Lib.Store.Data.Infrastructure.Migrations.TenantDb
                             EnumPublicPage = 7,
                             IsActive = true,
                             MyTenantId = new Guid("00000002-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 21,
+                            EnumPublicPage = 1,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 22,
+                            EnumPublicPage = 3,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 23,
+                            EnumPublicPage = 8,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 24,
+                            EnumPublicPage = 4,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 25,
+                            EnumPublicPage = 5,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 26,
+                            EnumPublicPage = 6,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 27,
+                            EnumPublicPage = 2,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 28,
+                            EnumPublicPage = 7,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000013-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 31,
+                            EnumPublicPage = 1,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 32,
+                            EnumPublicPage = 3,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 33,
+                            EnumPublicPage = 8,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 34,
+                            EnumPublicPage = 4,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 35,
+                            EnumPublicPage = 5,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 36,
+                            EnumPublicPage = 6,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 37,
+                            EnumPublicPage = 2,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 38,
+                            EnumPublicPage = 7,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000014-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 41,
+                            EnumPublicPage = 1,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 42,
+                            EnumPublicPage = 3,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 43,
+                            EnumPublicPage = 8,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 44,
+                            EnumPublicPage = 4,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 45,
+                            EnumPublicPage = 5,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 46,
+                            EnumPublicPage = 6,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 47,
+                            EnumPublicPage = 2,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
+                            TenantCountry = 1
+                        },
+                        new
+                        {
+                            PageID = 48,
+                            EnumPublicPage = 7,
+                            IsActive = true,
+                            MyTenantId = new Guid("00000015-0000-0000-0000-000000000000"),
                             TenantCountry = 1
                         });
                 });

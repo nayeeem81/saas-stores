@@ -4,7 +4,6 @@ using Main.Model.Base;
 using Main.Model.Identity;
 using Main.Model.Tenant;
 using Microsoft.EntityFrameworkCore;
-using System.Data;
 using System.Linq.Expressions;
 
 namespace Main.Infrastructure.DatabaseContext;
@@ -17,8 +16,7 @@ public class TenantDbContext: DbContext
     {
     }
 
-    public TenantDbContext (DbContextOptions<TenantDbContext> options,
-    ITenantSetter tenantSetter) : base (options)
+    public TenantDbContext (DbContextOptions<TenantDbContext> options,ITenantSetter tenantSetter) : base (options)
     {
         _tenantSetter = tenantSetter;
     }
@@ -27,47 +25,38 @@ public class TenantDbContext: DbContext
     {
         get; set;
     }
-
     public DbSet<Panel> Panels
     {
         get; set;
     }
-
     public DbSet<Post> Posts
     {
         get; set;
     }
-
     public DbSet<Product> Products
     {
         get; set;
     }
-
     public DbSet<ProductImageFile> ProductImageFiles
     {
         get; set;
     }
-
     public DbSet<ProductComment> ProductComments
     {
         get; set;
     }
-
     public DbSet<AdminPost> AdminPosts
     {
         get; set;
     }
-
     public DbSet<AdminPostComment> AdminPostComments
     {
         get; set;
     }
-
     public DbSet<AdminImageFile> AdminImageFiles
     {
         get; set;
     }
-
     public DbSet<AllowedValue> AllowedValues
     {
         get; set;
@@ -90,19 +79,12 @@ public class TenantDbContext: DbContext
             }
         }
 
-        Guid[] guidTenantArray = new []
-        {
-            new Guid(1, 0, 0, new byte[8]),
-            new Guid(2, 0, 0, new byte[8])
-        };
-
-        Guid TenantId1 = guidTenantArray[0];
-        Guid TenantId2 = guidTenantArray[1];
-
-        int pageCounterIDTenant1 = 1 ;
-        PageSeed (modelBuilder,TenantId1,pageCounterIDTenant1);
-        int pageCounterIDTenant2 = 10 ;
-        PageSeed (modelBuilder,TenantId2,pageCounterIDTenant2);
+        // Seed 8 default pages for all 4 storefronts + Root Portal (non-overlapping PageIDs)
+        PageSeed (modelBuilder,IdentityAppDbContext.Tenant1Id,1);     // PageIDs 2..9   (https://tenetors.com)
+        PageSeed (modelBuilder,IdentityAppDbContext.Tenant2Id,10);    // PageIDs 11..18 (https://tenetors.com)
+        PageSeed (modelBuilder,IdentityAppDbContext.Tenant3Id,20);    // PageIDs 21..28 (https://tenetors.com)
+        PageSeed (modelBuilder,IdentityAppDbContext.Tenant4Id,30);    // PageIDs 31..38 (https://tenetors.com)
+        PageSeed (modelBuilder,IdentityAppDbContext.RootTenantId,40); // PageIDs 41..48 (tenetors.com)
     }
 
     private LambdaExpression CreateTenantFilterExpression (Type type)
@@ -119,29 +101,14 @@ public class TenantDbContext: DbContext
 
     private void PageSeed (ModelBuilder modelBuilder,Guid seedTenancyId,int id)
     {
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.Home,seedTenancyId,true));
-
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.AdsDetail,seedTenancyId,true));
-
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.Resources,seedTenancyId,true));
-
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.CategoryButtonMarket,seedTenancyId,true));
-
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.SubCategoryDropdownMarket,seedTenancyId,true));
-
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.SpecialMarketButton,seedTenancyId,true));
-
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.AllMarket,seedTenancyId,true));
-
-        _ = modelBuilder.Entity<Page> ().HasData
-        (new Page (++id,EnumPublicPage.NoticeAndNews,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.Home,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.AdsDetail,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.Resources,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.CategoryButtonMarket,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.SubCategoryDropdownMarket,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.SpecialMarketButton,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.AllMarket,seedTenancyId,true));
+        _ = modelBuilder.Entity<Page> ().HasData (new Page (++id,EnumPublicPage.NoticeAndNews,seedTenancyId,true));
     }
 
     private void FluentApiConfiguration (ModelBuilder modelBuilder)
@@ -152,8 +119,8 @@ public class TenantDbContext: DbContext
             .IsRequired ();
 
         _ = modelBuilder.Entity<Product> ()
-           .Property (p => p.Discount)
-           .HasPrecision (18,2);
+            .Property (p => p.Discount)
+            .HasPrecision (18,2);
 
         _ = modelBuilder.Entity<Product> ()
             .Property (p => p.Price)
@@ -163,55 +130,42 @@ public class TenantDbContext: DbContext
             .Property (p => p.SaleCommission)
             .HasPrecision (18,2);
 
-        _ = modelBuilder.Entity<Page> ()
-          .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<Post> ()
-          .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<Panel> ()
-          .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<Product> ()
-          .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<ProductComment> ()
-         .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<ProductImageFile> ()
-         .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<AdminPost> ()
-          .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<AdminPostComment> ()
-         .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<AdminImageFile> ()
-         .HasIndex (ut => ut.MyTenantId);
-
-        _ = modelBuilder.Entity<AllowedValue> ()
-          .HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<Page> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<Post> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<Panel> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<Product> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<ProductComment> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<ProductImageFile> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<AdminPost> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<AdminPostComment> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<AdminImageFile> ().HasIndex (ut => ut.MyTenantId);
+        _ = modelBuilder.Entity<AllowedValue> ().HasIndex (ut => ut.MyTenantId);
     }
 
     private void ApplyBaseDataTenantId ()
     {
-        Guid ResolvedTenantId = _tenantSetter.CurrentTenant.ResolvedTenantId;
+        Guid resolvedTenantId = _tenantSetter?.CurrentTenant?.ResolvedTenantId ?? Guid.Empty;
 
-        BaseDataModel createDataModel = _tenantSetter.CreateMetaData;
-        BaseDataModel updateDataModel = _tenantSetter.UpdateMetaData;
-        BaseDataModel deleteDataModel = _tenantSetter.DeleteMetaData;
+        BaseDataModel createDataModel = _tenantSetter?.CreateMetaData ?? new BaseDataModel();
+        BaseDataModel updateDataModel = _tenantSetter?.UpdateMetaData ?? new BaseDataModel();
+        BaseDataModel deleteDataModel = _tenantSetter?.DeleteMetaData ?? new BaseDataModel();
 
         var entries = ChangeTracker.Entries()
-        .Where(e => e.Entity is IMustHaveTenant &&
-              (e.State == EntityState.Added
-               || e.State == EntityState.Modified
-               || e.State == EntityState.Deleted)).ToArray();
+            .Where(e => e.Entity is IMustHaveTenant &&
+                  (e.State == EntityState.Added
+                   || e.State == EntityState.Modified
+                   || e.State == EntityState.Deleted))
+            .ToArray();
 
         foreach ( var entry in entries )
         {
-            var tenantEntity = (IMustHaveTenant) entry.Entity;
-            tenantEntity.MyTenantId = ResolvedTenantId;
+            var tenantEntity = (IMustHaveTenant)entry.Entity;
+
+            // Only assign ResolvedTenantId if MyTenantId wasn't already explicitly set
+            if ( tenantEntity.MyTenantId == Guid.Empty && resolvedTenantId != Guid.Empty )
+            {
+                tenantEntity.MyTenantId = resolvedTenantId;
+            }
 
             if ( entry.State == EntityState.Added )
             {

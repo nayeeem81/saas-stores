@@ -52,7 +52,7 @@ public class PageRepository: IPageRepository
         panel.ListPosts = listPosts;
 
         Page? page = await _tenantContext.Pages.FirstOrDefaultAsync<Page>
-                                  ( m => m.PageID == panel.PageID && m.MyTenantId == _tenantContext.CurrentTenantId );
+                ( m => m.PageID == panel.PageID && m.MyTenantId == _tenantContext.CurrentTenantId );
 
         if ( page == null )
         {
@@ -83,5 +83,49 @@ public class PageRepository: IPageRepository
     {
         return await _tenantContext.Pages.AnyAsync (e => e.PageID == id && e.MyTenantId == _tenantContext.CurrentTenantId);
     }
+
+    // Add to PageRepository.cs:
+    public async Task<bool> CreateDefaultPagesForTenantAsync (Guid tenantId)
+    {
+        var defaultPages = Enum.GetValues<EnumPublicPage>()
+        .Select(pageType => new Page(pageType, tenantId, isSeed: false))
+        .ToList();
+
+        await _tenantContext.Pages.AddRangeAsync (defaultPages);
+        int result = await _tenantContext.SaveChangesAsync();
+        return result > 0;
+    }
+
+
+
+    // Add to PageRepository.cs:
+    public async Task<bool> SeedDefaultPagesForTenantAsync (Guid tenantId)
+    {
+        bool alreadySeeded = await _tenantContext.Pages
+        .IgnoreQueryFilters()
+        .AnyAsync(p => p.MyTenantId == tenantId);
+
+        if ( alreadySeeded )
+        {
+            return true;
+        }
+
+        var defaultPages = new[]
+    {
+        new Page(EnumPublicPage.Home, tenantId, false),
+        new Page(EnumPublicPage.AdsDetail, tenantId, false),
+        new Page(EnumPublicPage.Resources, tenantId, false),
+        new Page(EnumPublicPage.CategoryButtonMarket, tenantId, false),
+        new Page(EnumPublicPage.SubCategoryDropdownMarket, tenantId, false),
+        new Page(EnumPublicPage.SpecialMarketButton, tenantId, false),
+        new Page(EnumPublicPage.AllMarket, tenantId, false),
+        new Page(EnumPublicPage.NoticeAndNews, tenantId, false)
+    };
+
+        await _tenantContext.Pages.AddRangeAsync (defaultPages);
+        int saved = await _tenantContext.SaveChangesAsync();
+        return saved > 0;
+    }
+
 }
 

@@ -1,6 +1,7 @@
 ﻿using DataTransferModel;
 using Main.Common;
 using Main.Infrastructure;
+using Main.Infrastructure.DatabaseContext;
 using Main.Infrastructure.ICrosscuttingServices;
 using Main.Services;
 using Main.WebAppCore.Controllers.ControllerExtensions;
@@ -19,18 +20,20 @@ public class AuthController: BaseController
     private readonly IAccountService _userAccountService;
     private readonly IEmailSenderService _emailService;
     private readonly ITokenService _tokenService;
+    private readonly Microsoft.Extensions.Configuration.IConfiguration _configuration;
 
     public AuthController (
         IAccountService userAccountService,
         IEmailSenderService emailService,
         ITenantSetter tenantSetter,
-        ITokenService tokenService
-       )
+        ITokenService tokenService,
+        Microsoft.Extensions.Configuration.IConfiguration configuration)
     {
         _userAccountService = userAccountService;
         _emailService = emailService;
         _tenantSetter = tenantSetter;
         _tokenService = tokenService;
+        _configuration = configuration;
     }
 
     // Registration Flow 1: User accesses the registration page
@@ -135,7 +138,6 @@ public class AuthController: BaseController
         return View (loginDisplayViewModel);
     }
 
-
     [HttpPost]
     public async Task<IActionResult> Login (LoginViewModel loginDisplayViewModel)
     {
@@ -152,49 +154,88 @@ public class AuthController: BaseController
             return View ("Login",loginDisplayViewModel);
         }
 
-        ApplicationUserDataModel? applicationUser = await _userAccountService.GetApplicationUser (email);
+        ApplicationUserDataModel? applicationUser = await _userAccountService.GetApplicationUser(email);
 
-        bool result = await IsEmailConfirmed (email);
+        bool result = await IsEmailConfirmed(email);
         if ( !result )
         {
             await SendVerifyEmail (email,HttpContext);
             return View (new LoginViewModel ());
         }
 
-        // This method is totally safe! It only checks the password hashes without ghost cookies.
-        bool signinresult = await _userAccountService.PasswordSignInAsync (applicationUser?.Email!,loginDisplayViewModel?.Password!);
+        bool signinresult = await _userAccountService.PasswordSignInAsync(
+        applicationUser?.Email!,
+        loginDisplayViewModel?.Password!);
 
         if ( signinresult )
         {
-            string tenantRole = await _userAccountService.GetTenantUserRoleClaim(email, _tenantSetter.ResolvedTenantId);
-            string formatedTenantRole = $"{applicationUser?.Id ?? ""}:{_tenantSetter.ResolvedTenantId }:{tenantRole}";
+            var configuredRoot = _configuration.GetValue<string>("Tenancy:RootDomain");
+            var rootDomain = string.IsNullOrWhiteSpace(configuredRoot)
+            ? "tenetors.com"
+            : configuredRoot.Trim().ToLowerInvariant();
 
-            // Safely declare your token timing definitions
+            Guid targetTenantId = _tenantSetter.ResolvedTenantId;
+            string? redirectSubdomainUrl = null;
+            string cookieDomain = HttpContext.Request.Host.Host;
+
+            // <--- PLACE IT RIGHT HERE --->
+            // If signing in on Root Portal (tenetors.com), redirect store owners to their store host
+            if ( _tenantSetter.ResolvedTenantId == IdentityAppDbContext.RootTenantId && applicationUser != null )
+            {
+                var ownedTenant = await _userAccountService.GetOwnedTenantByUserIdAsync(applicationUser.Id);
+                if ( ownedTenant != null &&
+                    ownedTenant.TenantId != IdentityAppDbContext.RootTenantId &&
+                    !string.IsNullOrWhiteSpace (ownedTenant.Host) )
+                {
+                    targetTenantId = ownedTenant.TenantId;
+                    cookieDomain = $".{rootDomain}";
+
+                    string targetHost = ownedTenant.Host.Contains('.')
+                    ? ownedTenant.Host
+                    : $"{ownedTenant.Host}.{rootDomain}";
+
+                    redirectSubdomainUrl = $"{Request.Scheme}://{targetHost}/";
+                }
+            }
+            // <--- END OF BLOCK --->
+
+            string tenantRole = await _userAccountService.GetTenantUserRoleClaim(email, targetTenantId);
+            string formatedTenantRole = $"{applicationUser?.Id ?? ""}:{targetTenantId}:{tenantRole}";
+
             int accessJwtMinutes = 15;
             int maxRefreshDays = 7;
 
-            var accessJwt = await _tokenService.GenerateAccessToken(applicationUser?.Id!, _tenantSetter.ResolvedTenantId, formatedTenantRole, tenantRole, applicationUser?.UserName!, email, accessJwtMinutes);
-            var refreshTokenStr = _tokenService.GenerateRefreshToken();
+            var accessJwt = await _tokenService.GenerateAccessToken(
+            applicationUser?.Id!,
+            targetTenantId,
+            formatedTenantRole,
+            tenantRole,
+            applicationUser?.UserName!,
+            email,
+            accessJwtMinutes);
 
-            _ = await _tokenService.SaveRefreshToken (applicationUser?.Id!,_tenantSetter.ResolvedTenantId,refreshTokenStr);
+            var refreshTokenStr = _tokenService.GenerateRefreshToken();
+            _ = await _tokenService.SaveRefreshToken (applicationUser?.Id!,targetTenantId,refreshTokenStr);
 
             var baseCookieOptions = new CookieOptions
             {
                 HttpOnly = true,
                 Secure = true,
                 SameSite = SameSiteMode.Lax,
-                Path = "/"  ,
-                Domain = HttpContext.Request.Host.Host
+                Path = "/",
+                Domain = cookieDomain
             };
 
-            //  FIX: Let the browser store the access cookie file for 7 days.
-            // Your native .AddJwtBearer middleware validation parameters (ValidateLifetime = true) 
-            // will strictly handle checking and expiring the token after 15 minutes.
-            HttpContext.Response.Cookies.Append ($".App.AccessToken.{_tenantSetter.ResolvedTenantId}",accessJwt,
+            HttpContext.Response.Cookies.Append ($".App.AccessToken.{targetTenantId}",accessJwt,
                 new CookieOptions (baseCookieOptions) { Expires = DateTimeOffset.UtcNow.AddDays (maxRefreshDays) });
 
-            HttpContext.Response.Cookies.Append ($".App.RefreshToken.{_tenantSetter.ResolvedTenantId}",refreshTokenStr,
+            HttpContext.Response.Cookies.Append ($".App.RefreshToken.{targetTenantId}",refreshTokenStr,
                 new CookieOptions (baseCookieOptions) { Expires = DateTimeOffset.UtcNow.AddDays (maxRefreshDays) });
+
+            if ( !string.IsNullOrEmpty (redirectSubdomainUrl) )
+            {
+                return Redirect (redirectSubdomainUrl);
+            }
 
             return RedirectToAction ("Index","Home",new
             {

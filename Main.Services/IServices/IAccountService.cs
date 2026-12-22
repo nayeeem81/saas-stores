@@ -1,5 +1,5 @@
 ﻿using DataTransferModel;
-
+using Main.Model.Identity;
 using Microsoft.AspNetCore.Identity;
 
 namespace Main.Services;
@@ -36,5 +36,7 @@ public interface IAccountService
     Task<string> GeneratePasswordResetTokenAsync (string email);
 
     Task<bool> ResetPasswordAsync (string email,string token,string confirmPassword);
+
+    Task<Tenant?> GetOwnedTenantByUserIdAsync (string userId);
 
 }

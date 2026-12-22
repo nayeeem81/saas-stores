@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Lib.Store.Data.Infrastructure.Migrations.LogDb
 {
     [DbContext(typeof(LogDbContext))]
-    [Migration("20261219171115_InitialCreateLog1")]
-    partial class InitialCreateLog1
+    [Migration("20261222095837_InitialLogSeed")]
+    partial class InitialLogSeed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -78,9 +78,10 @@ namespace Lib.Store.Data.Infrastructure.Migrations.LogDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("RetryCount")
-                        .IsRequired()
-                        .HasColumnType("int");
+                    b.Property<int>("RetryCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
 
                     b.Property<string>("Subject")
                         .IsRequired()

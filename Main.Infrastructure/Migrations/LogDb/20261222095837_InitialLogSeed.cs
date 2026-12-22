@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Lib.Store.Data.Infrastructure.Migrations.LogDb
 {
     /// <inheritdoc />
-    public partial class InitialCreateLog1 : Migration
+    public partial class InitialLogSeed : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -23,7 +23,7 @@ namespace Lib.Store.Data.Infrastructure.Migrations.LogDb
                     CreatedOnUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ProcessedOnUtc = table.Column<DateTime>(type: "datetime2", nullable: true),
                     Error = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    RetryCount = table.Column<int>(type: "int", nullable: false),
+                    RetryCount = table.Column<int>(type: "int", nullable: false, defaultValue: 0),
                     TenantContinent = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     MyTenantId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     TenantCountry = table.Column<int>(type: "int", nullable: true),

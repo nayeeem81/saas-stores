@@ -12,13 +12,17 @@ public class AccountService: IAccountService
     private readonly ITenantRepository _tenantRepository;
     private readonly ITenantUserRepository _tenantUserRepository;
     private readonly ITenantProvisioningService _tenantProvisioningService;
+    private readonly IThemeRepository _themeRepository;
+    private readonly IPageRepository _pageRepository;
 
-    public AccountService (IApplicationUserRepository userRepository,ITenantRepository tenantRepository,ITenantUserRepository tenantUserRepository,ITenantProvisioningService tenantProvisioningService)
+    public AccountService (IApplicationUserRepository userRepository,ITenantRepository tenantRepository,ITenantUserRepository tenantUserRepository,ITenantProvisioningService tenantProvisioningService,IThemeRepository themeRepository,IPageRepository pageRepository)
     {
         _userRepository = userRepository;
         _tenantRepository = tenantRepository;
         _tenantUserRepository = tenantUserRepository;
         _tenantProvisioningService = tenantProvisioningService;
+        _themeRepository = themeRepository;
+        _pageRepository = pageRepository;
     }
 
     public async Task<ApplicationUserDataModel?> GetApplicationUser (string email)
@@ -51,23 +55,35 @@ public class AccountService: IAccountService
 
         _ = await _userRepository.AddToRoleAsync (userIdentityEntity.Email!);
 
-        Tenant? tenant = new ()
+        Tenant tenant = new()
         {
             TenantName = userAccountDataModel.TenantName,
-            HostType = HostType.Domain,
-            Host = StringRelated.GetTrimmedRemovedSpaseString(userAccountDataModel.UserName.Trim())
+            HostType = HostType.Subdomain,
+            Host = userAccountDataModel.UserName!.Trim().ToLowerInvariant(),
+            StoreType = StoreType.FineCollections ,
+            IsActive = true
         };
 
-        Tenant? tenantEntity = await _tenantRepository.CreateTenantAsync (tenant);
+        Tenant? tenantEntity = await _tenantRepository.CreateTenantAsync(tenant);
 
         TenantUserRole tenantUser = new()
         {
             TenantId = tenantEntity?.TenantId ?? Guid.Empty,
-            UserId =  userIdentityEntity.Id,
-            TenantRole = "Admin"
+            UserId = userIdentityEntity.Id,
+            TenantRole = "Admin",
+            IsActive = true
         };
 
         _ = await _tenantUserRepository.AddAsync (tenantUser);
+
+        if ( tenantEntity != null && tenantEntity.TenantId != Guid.Empty )
+        {
+            _ = await _themeRepository.GetTenantThemeAsync (tenantEntity.TenantId);
+            _ = await _pageRepository.SeedDefaultPagesForTenantAsync (tenantEntity.TenantId);
+        }
+
+
+
 
         return IdentityResult.Success;
     }
@@ -253,5 +269,16 @@ public class AccountService: IAccountService
 
         return result;
     }
+
+    public async Task<Tenant?> GetOwnedTenantByUserIdAsync (string userId)
+    {
+        if ( string.IsNullOrWhiteSpace (userId) )
+        {
+            return null;
+        }
+
+        return await _tenantUserRepository.GetOwnedTenantByUserIdAsync (userId);
+    }
+
 }
 

@@ -5,7 +5,7 @@ namespace Main.Common;
 public enum HostType
 {
     Domain = 1,
-    SubDomain = 2,
+    Subdomain = 2,
     SubDirectory = 3
 }
 

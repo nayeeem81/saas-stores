@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Lib.Store.Data.Infrastructure.Migrations.TenantDb
 {
     /// <inheritdoc />
-    public partial class InitialCreateTenant1 : Migration
+    public partial class InitialTenantSeed : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -336,7 +336,31 @@ namespace Lib.Store.Data.Infrastructure.Migrations.TenantDb
                     { 15, null, null, null, null, 5, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
                     { 16, null, null, null, null, 6, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
                     { 17, null, null, null, null, 2, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
-                    { 18, null, null, null, null, 7, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 }
+                    { 18, null, null, null, null, 7, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
+                    { 21, null, null, null, null, 1, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 22, null, null, null, null, 3, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 23, null, null, null, null, 8, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 24, null, null, null, null, 4, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 25, null, null, null, null, 5, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 26, null, null, null, null, 6, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 27, null, null, null, null, 2, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 28, null, null, null, null, 7, true, null, null, new Guid("00000013-0000-0000-0000-000000000000"), null, 1 },
+                    { 31, null, null, null, null, 1, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 32, null, null, null, null, 3, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 33, null, null, null, null, 8, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 34, null, null, null, null, 4, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 35, null, null, null, null, 5, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 36, null, null, null, null, 6, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 37, null, null, null, null, 2, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 38, null, null, null, null, 7, true, null, null, new Guid("00000014-0000-0000-0000-000000000000"), null, 1 },
+                    { 41, null, null, null, null, 1, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 },
+                    { 42, null, null, null, null, 3, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 },
+                    { 43, null, null, null, null, 8, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 },
+                    { 44, null, null, null, null, 4, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 },
+                    { 45, null, null, null, null, 5, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 },
+                    { 46, null, null, null, null, 6, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 },
+                    { 47, null, null, null, null, 2, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 },
+                    { 48, null, null, null, null, 7, true, null, null, new Guid("00000015-0000-0000-0000-000000000000"), null, 1 }
                 });
 
             migrationBuilder.CreateIndex(
