@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Main.WebAppCore.Controllers;
 
-[Authorize]
 public class TenantInvitationController: BaseController
 {
     private readonly ITenantInvitationService _invitationService;
@@ -18,10 +17,12 @@ public class TenantInvitationController: BaseController
         _tenantSetter = tenantSetter;
     }
 
+    [Authorize (Policy = "TenantAdmin")]
     [HttpGet]
     public IActionResult Invite ()
         => View (new InviteUserViewModel ());
 
+    [Authorize (Policy = "TenantAdmin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Invite (InviteUserViewModel model)
@@ -31,19 +32,30 @@ public class TenantInvitationController: BaseController
             return View (model);
         }
 
-        var tenantId = Guid.Parse(User.FindFirst("TenantId")?.Value ?? Guid.Empty.ToString());
+        if ( _tenantSetter.HttpContextTenantId == Guid.Empty
+            || _tenantSetter.HttpContextTenantId != _tenantSetter.ResolvedTenantId )
+        {
+            return Forbid ();
+        }
+
         var invitedByUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? string.Empty;
 
-        var result = await _invitationService.InviteUserAsync(_tenantSetter.ResolvedTenantId, model.Email, model.TenantRole, invitedByUserId);
+        var result = await _invitationService.InviteUserAsync(
+            _tenantSetter.ResolvedTenantId,
+            model.Email,
+            model.TenantRole,
+            invitedByUserId);
 
         TempData["Message"] = result;
         return RedirectToAction (nameof (Invite));
     }
 
+    [AllowAnonymous]
     [HttpGet ("account/accept-invitation")]
     public IActionResult AcceptInvitation (string token)
         => View (new AcceptInvitationViewModel { Token = token });
 
+    [AllowAnonymous]
     [HttpPost ("account/accept-invitation")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AcceptInvitation (AcceptInvitationViewModel model)
@@ -60,6 +72,6 @@ public class TenantInvitationController: BaseController
             return View (model);
         }
 
-        return RedirectToAction ("Login","Account");
+        return RedirectToAction ("Login","Auth");
     }
 }
