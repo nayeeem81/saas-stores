@@ -10,10 +10,12 @@
     <File Path="PublishCommandsHelp.txt" />
   </Folder>
   <Folder Name="/docs/">
+    <File Path="docs/AUTH-TESTING.md" />
     <File Path="docs/CONTRIBUTING.md" />
     <File Path="docs/DEPLOYMENT-v2.md" />
     <File Path="docs/DEPLOYMENT-v3.md" />
     <File Path="docs/DEPLOYMENT.md" />
+    <File Path="docs/DOMAIN-MODELS.md" />
     <File Path="docs/index.html" />
     <File Path="docs/LICENSE.txt" />
     <File Path="docs/MIDDLEWARE_PIPELINE-v3.md" />
