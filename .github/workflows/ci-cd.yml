@@ -1,0 +1,218 @@
+﻿name: Multi-Repo CI/CD & GHCR Build
+
+on:
+  push:
+    branches:
+      - master
+      - production
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_OWNER: ${{ github.repository_owner }}
+
+permissions:
+  contents: write  # Allows fast-forwarding 'test' branch and creating Git tags
+  packages: write  # Allows pushing Docker images to GHCR
+
+jobs:
+  ci-and-multi-repo-compose:
+    name: Build, Integration Test & Multi-Repo Compose Check
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/production' && 'production' || 'test' }}
+
+    steps:
+      - name: Checkout saas-stores
+        uses: actions/checkout@v4
+        with:
+          path: saas-stores
+          fetch-depth: 0
+
+      - name: Checkout certificate-provisioner (Public Repo)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/certificate-provisioner
+          path: certificate-provisioner
+
+      - name: Locate certificate-provisioner Compose Directory
+        id: prov_dir
+        run: |
+          if [ -f "certificate-provisioner/docker-compose.yml" ]; then
+            echo "dir=certificate-provisioner" >> $GITHUB_OUTPUT
+          else
+            echo "dir=certificate-provisioner/certificate-provisioner" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore, Build & Run Integration Tests
+        working-directory: ./saas-stores
+        run: |
+          dotnet restore MultiTenantStoreSolution.slnx
+          dotnet build MultiTenantStoreSolution.slnx --configuration Release --no-restore
+          dotnet test MultiTenantStoreSolution.slnx --no-build --configuration Release --verbosity normal
+
+      - name: Initialize Shared Docker Network & Volumes
+        run: |
+          docker network create shared-platform-net || true
+          docker volume create tenant_nginx_conf || true
+          docker volume create certbot_certs || true
+          docker volume create certbot_webroot || true
+
+      - name: Generate CI .env Files from Environment Secrets
+        run: |
+          PROV_DIR="${{ steps.prov_dir.outputs.dir }}"
+
+          cat << 'EOF' > saas-stores/.env
+          ASPNETCORE_ENVIRONMENT=Production
+          ROOT_DOMAIN=tenetors.com
+          MSSQL_IMAGE=https://microsoft.com
+          MCR_REGISTRY=https://microsoft.com
+          IDENTITY_DB_NAME=IdentityDatabase
+          TENANT_DB_NAME=CloneTenantDatabase
+          LOG_DB_NAME=LogDatabase
+          SQL_PASSWORD=${{ secrets.SQL_SA_PASSWORD }}
+          INTERNAL_API_KEY=${{ secrets.INTERNAL_API_KEY }}
+          SMTP_SENDER_NAME=SI Admin
+          SMTP_SENDER_EMAIL=${{ secrets.SMTP_USERNAME }}
+          SMTP_SERVER=smtp.gmail.com
+          SMTP_PORT=587
+          SMTP_USERNAME=${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}
+          EOF
+
+          cat << 'EOF' > "$PROV_DIR/.env"
+          ENVIRONMENT=development
+          INTERNAL_API_KEY=${{ secrets.INTERNAL_API_KEY }}
+          CERTBOT_EMAIL=admin@tenetors.com
+          DOTNET_UPSTREAM=http://dotnet-webapp:8080
+          EOF
+
+      - name: Start Both Docker Compose Stacks
+        run: |
+          PROV_DIR="${{ steps.prov_dir.outputs.dir }}"
+          docker compose -f "$PROV_DIR/docker-compose.yml" up --build -d
+          docker compose -f saas-stores/docker-compose.yml up --build -d
+
+      - name: Verify All Containers Are Running
+        run: |
+          PROV_DIR="${{ steps.prov_dir.outputs.dir }}"
+          sleep 20
+          docker ps -a
+          if [ $(docker ps --filter "status=exited" -q | wc -l) -gt 0 ]; then
+            echo "One or more containers exited unexpectedly!"
+            docker compose -f "$PROV_DIR/docker-compose.yml" logs
+            docker compose -f saas-stores/docker-compose.yml logs
+            exit 1
+          fi
+
+      - name: Tear Down Compose Stacks
+        if: always()
+        run: |
+          PROV_DIR="${{ steps.prov_dir.outputs.dir }}"
+          docker compose -f saas-stores/docker-compose.yml down -v
+          docker compose -f "$PROV_DIR/docker-compose.yml" down -v
+
+  build-and-push-ghcr:
+    name: Build & Push All 4 Images to GHCR
+    needs: ci-and-multi-repo-compose
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/production' && 'production' || 'test' }}
+
+    steps:
+      - name: Checkout saas-stores
+        uses: actions/checkout@v4
+        with:
+          path: saas-stores
+
+      - name: Checkout certificate-provisioner
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/certificate-provisioner
+          path: certificate-provisioner
+
+      - name: Locate certificate-provisioner Build Context
+        id: prov_dir
+        run: |
+          if [ -f "certificate-provisioner/Dockerfile" ]; then
+            echo "dir=certificate-provisioner" >> $GITHUB_OUTPUT
+          else
+            echo "dir=certificate-provisioner/certificate-provisioner" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Determine Image Tags
+        id: meta
+        run: |
+          OWNER_LOWER=$(echo "${{ env.IMAGE_OWNER }}" | tr '[:upper:]' '[:lower:]')
+          echo "owner=$OWNER_LOWER" >> $GITHUB_OUTPUT
+          if [ "${{ github.ref }}" == "refs/heads/production" ]; then
+            echo "tag=prod-$(date +'%Y.%m.%d')-${GITHUB_RUN_NUMBER}" >> $GITHUB_OUTPUT
+            echo "alias=latest" >> $GITHUB_OUTPUT
+          else
+            echo "tag=test-${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
+            echo "alias=test-latest" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build & Push All 4 Container Images to GHCR
+        run: |
+          OWNER=${{ steps.meta.outputs.owner }}
+          TAG=${{ steps.meta.outputs.tag }}
+          ALIAS=${{ steps.meta.outputs.alias }}
+          PROV_DIR="${{ steps.prov_dir.outputs.dir }}"
+
+          docker build -f saas-stores/Dockerfile -t ghcr.io/$OWNER/saas-dotnet-webapp:$TAG -t ghcr.io/$OWNER/saas-dotnet-webapp:$ALIAS ./saas-stores
+          docker push ghcr.io/$OWNER/saas-dotnet-webapp:$TAG
+          docker push ghcr.io/$OWNER/saas-dotnet-webapp:$ALIAS
+
+          docker build -f saas-stores/Dockerfile.worker -t ghcr.io/$OWNER/saas-outbox-worker:$TAG -t ghcr.io/$OWNER/saas-outbox-worker:$ALIAS ./saas-stores
+          docker push ghcr.io/$OWNER/saas-outbox-worker:$TAG
+          docker push ghcr.io/$OWNER/saas-outbox-worker:$ALIAS
+
+          docker build -f saas-stores/Dockerfile.logging -t ghcr.io/$OWNER/saas-logging-api:$TAG -t ghcr.io/$OWNER/saas-logging-api:$ALIAS ./saas-stores
+          docker push ghcr.io/$OWNER/saas-logging-api:$TAG
+          docker push ghcr.io/$OWNER/saas-logging-api:$ALIAS
+
+          docker build -f "$PROV_DIR/Dockerfile" -t ghcr.io/$OWNER/python-provisioner:$TAG -t ghcr.io/$OWNER/python-provisioner:$ALIAS "./$PROV_DIR"
+          docker push ghcr.io/$OWNER/python-provisioner:$TAG
+          docker push ghcr.io/$OWNER/python-provisioner:$ALIAS
+
+  promote-branches:
+    name: Promote Master to Test or Tag Production
+    needs: build-and-push-ghcr
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Full History
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fast-Forward Test Branch (On Master Push)
+        if: github.ref == 'refs/heads/master'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git fetch origin test:test || git branch test
+          git checkout test
+          git merge --ff-only origin/master
+          git tag -f "test-latest"
+          git push origin test --force
+          git push origin "test-latest" --force
+
+      - name: Stamp Production Release Tag (On Production Push)
+        if: github.ref == 'refs/heads/production'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          TAG_NAME="prod-$(date +'%Y.%m.%d')-${GITHUB_RUN_NUMBER}"
+          git tag "$TAG_NAME"
+          git push origin "$TAG_NAME"
