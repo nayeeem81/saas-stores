@@ -2,7 +2,7 @@
 
 This document defines the post-deployment verification procedures and verified test results for **User Sign-In / Logout**, **Root Portal (`tenetors.com`) → Subdomain Storefront (`{slug}.tenetors.com`) Redirect**, and **New Store & User Registration** (including asynchronous outbox email verification, dynamic SSL/Nginx provisioning via `python-provisioner`, and automatic default theme/page seeding).
 
-* **Related Documentation:** [Deployment & Operations Runbook](../DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](../MIDDLEWARE_PIPELINE-v3.md) • [Domain Models & Database Architecture](DOMAIN-MODELS.md)
+* **Related Documentation:** [Documentation Home](README.md) • [Deployment & Operations Runbook](DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) • [Domain Models & Database Architecture](DOMAIN-MODELS.md)
 
 ---
 
@@ -38,33 +38,33 @@ Each tenant store supports three distinct store-level roles alongside the platfo
 
 ## 3. Use Case 1: Root Portal & Subdomain Sign-In / Logout Verification (Seed Data)
 
-**Objective:** Verify that seeded users can sign in either from the **Root Portal (`https://tenetors.com`)**—automatically redirecting store owners to `https://{slug}about:sanitized`—or directly on their store subdomain, display the `<email> ▾` dropdown, and log out cleanly.
+**Objective:** Verify that seeded users can sign in either from the **Root Portal (`https://tenetors.com`)**—automatically redirecting store owners to `https://{slug}.tenetors.com`—or directly on their store subdomain, display the `<email> ▾` dropdown, and log out cleanly.
 
 ### Verified Seeded Tenant Endpoints (`ROOT_DOMAIN=tenetors.com`)
 * **Root Portal:** `https://tenetors.com` — `admin@system.com` (`GlobalAdmin` / Root `Admin` — stays on `https://tenetors.com`) (**Passed**)
-* **Tenant 1 (`Tenant 1 Collections`):** `https://tenetors.com` — `tenant1.admin@test.com` (redirects from `tenetors.com` -> `https://tenetors.com`) (**Passed**)
-* **Tenant 2 (`Tenant 2 Crafts`):** `https://tenetors.com` — `tenant2.admin@test.com` (**Passed**)
-* **Tenant 3 (`Arts`):** `https://tenetors.com` — `finearts@test.com` (**Passed**)
-* **Tenant 4 (`LifeStyles`):** `https://tenetors.com` — `lifestyles@test.com` (**Passed**)
+* **Tenant 1 (`Tenant 1 Collections`):** `https://tenant1.tenetors.com` — `tenant1.admin@test.com` (redirects from `tenetors.com` -> `https://tenant1.tenetors.com`) (**Passed**)
+* **Tenant 2 (`Tenant 2 Crafts`):** `https://tenant2.tenetors.com` — `tenant2.admin@test.com` (**Passed**)
+* **Tenant 3 (`Arts`):** `https://finearts.tenetors.com` — `finearts@test.com` (**Passed**)
+* **Tenant 4 (`LifeStyles`):** `https://lifestyles.tenetors.com` — `lifestyles@test.com` (**Passed**)
 
 ### Execution Steps
 1. Open an Incognito/InPrivate browser window (`Ctrl + Shift + N`) and navigate to `https://tenetors.com`.
 2. Click **Log in** (`/Auth/Login`) and sign in with `tenant1.admin@test.com` (`Focus@1nm`).
-3. Confirm the browser URL automatically redirects from `https://tenetors.com` to **`https://tenetors.com`** and displays **`tenant1.admin@test.com ▾`** in the top-left header.
+3. Confirm the browser URL automatically redirects from `https://tenetors.com` to **`https://tenant1.tenetors.com`** and displays **`tenant1.admin@test.com ▾`** in the top-left header.
 4. Refresh the page (`F5`) to confirm session persistence via tenant-scoped HTTP-only cookies (`.App.AccessToken.<TenantId>` and `.App.RefreshToken.<TenantId>`).
 5. Open the user dropdown and click **Log out** (`POST /Auth/Logout`), confirming the header reverts to **`Account: Log in / Register`**.
 
 ### Verification Results
 * [x] Root Portal login (`admin@system.com`) authenticates and remains on `https://tenetors.com`.
-* [x] Store Owner login on `https://tenetors.com` mints the target store JWT, sets the `.tenetors.com` cookie, and redirects to `https://{slug}about:sanitized`.
-* [x] Direct login at `https://{slug}about:sanitized` authenticates with host-scoped cookies.
+* [x] Store Owner login on `https://tenetors.com` mints the target store JWT, sets the `.tenetors.com` cookie, and redirects to `https://{slug}.tenetors.com`.
+* [x] Direct login at `https://{slug}.tenetors.com` authenticates with host-scoped cookies.
 * [x] `TenantValidationMiddleware` blocks cross-tenant token replay (`403 Forbidden`) across separate tenant domains.
 
 ---
 
 ## 4. Use Case 2: New Store & User Registration (`tenetors.com` -> `{slug}.tenetors.com`)
 
-**Objective:** Verify that a new store owner registers on `https://tenetors.com`, receives and verifies their email via `saas-outbox-worker`, triggers `ITenantProvisioningService.ProvisionTenantAsync` during `/Auth/VerifyLink`, and signs in on `tenetors.com` to land directly on `https://{slug}about:sanitized` with their default `TenantTheme`, 8 `Page` records, and `<email> ▾` dropdown active immediately.
+**Objective:** Verify that a new store owner registers on `https://tenetors.com`, receives and verifies their email via `saas-outbox-worker`, triggers `ITenantProvisioningService.ProvisionTenantAsync` during `/Auth/VerifyLink`, and signs in on `tenetors.com` to land directly on `https://{slug}.tenetors.com` with their default `TenantTheme`, 8 `Page` records, and `<email> ▾` dropdown active immediately.
 
 ### Execution Steps
 1. Stream outbox worker and provisioner logs in PowerShell:
@@ -76,15 +76,15 @@ Each tenant store supports three distinct store-level roles alongside the platfo
 3. Submit **Store Name** (`Demo Shop`), **Account Name (User)** (`demoshop`), **Email Address**, **Password**, and **Re-Password**.
 4. Confirm redirect to `/Auth/VerifyEmailSent` and delivery of the verification email by `saas-outbox-worker` within **30 seconds**.
 5. Click **Verify Email** in the email (`/Auth/VerifyLink`), confirming redirect to `/Auth/VerifyComplete` and `201 Created` from `python-provisioner`.
-6. *(Local Dev Only)* Map `127.0.0.1 https://tenetors.com` in Windows `hosts`, flush DNS, and reload Nginx (`docker exec saas-nginx nginx -s reload`). *(In production, wildcard DNS `*.tenetors.com` handles this automatically.)*
+6. *(Local Dev Only)* Map `127.0.0.1 demoshop.tenetors.com` in Windows `hosts`, flush DNS, and reload Nginx (`docker exec saas-nginx nginx -s reload`). *(In production, wildcard DNS `*.tenetors.com` handles this automatically.)*
 7. Click **Log in** on `https://tenetors.com` and sign in with the newly registered credentials.
-8. Confirm automatic redirect to **`https://tenetors.com`** with `Demo Shop` branding and the **`demoshop ▾` dropdown** active immediately on first login.
+8. Confirm automatic redirect to **`https://demoshop.tenetors.com`** with `Demo Shop` branding and the **`demoshop ▾` dropdown** active immediately on first login.
 
 ### Verification Results
 * [x] `AccountService.CreateApplicationUserAccount` creates `ApplicationUser`, `Tenant` (`HostType.Subdomain`, `Host = "demoshop"`, `IsActive = true`), `TenantUserRole` (`TenantRole = "Admin"`, `IsActive = true`), default `TenantTheme`, and 8 default `Page` records in `CloneTenantDatabase`.
 * [x] `saas-outbox-worker` delivers the verification email via SMTP within 30 seconds.
 * [x] `AccountService.CompleteEmailVerification` triggers `ITenantProvisioningService.ProvisionTenantAsync` (`POST /provision-tenant` -> `201 Created`).
-* [x] Signing in on `https://tenetors.com` redirects directly to `https://tenetors.com` with the Admin dropdown menu active.
+* [x] Signing in on `https://tenetors.com` redirects directly to `https://demoshop.tenetors.com` with the Admin dropdown menu active.
 
 ---
 

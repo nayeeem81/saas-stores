@@ -2,7 +2,7 @@
 
 This document defines the domain entities, entity relationships, multi-tenant isolation mechanisms, and audit lifecycle across the three SQL Server databases (`IdentityDatabase`, `CloneTenantDatabase`, and `LogDatabase`).
 
-* **Related Documentation:** [Deployment & Operations Runbook](../DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](../MIDDLEWARE_PIPELINE-v3.md) • [Authentication & Onboarding Runbook](AUTH-TESTING.md)
+* **Related Documentation:** [Documentation Home](README.md) • [Deployment & Operations Runbook](DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) • [Authentication & Onboarding Runbook](AUTH-TESTING.md)
 
 ---
 
