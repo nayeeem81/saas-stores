@@ -1,7 +1,10 @@
-﻿# IDE & Git metadata
+# IDE & Git metadata
 .git/
+.github/
 .gitignore
+.gitattributes
 .dockerignore
+.editorconfig
 **/.vs/
 **/.vscode/
 
@@ -12,12 +15,18 @@
 # Environment & secrets (injected at runtime via docker-compose)
 .env
 .env.*
+settings.VisualStudio.json
 
-# Documentation & local research (never needed inside runtime images)
+# Documentation, license & local research (never needed inside runtime images)
 docs/
 Docs/
 Research/
 *.md
+LICENSE
+
+# Reverse proxy & compose orchestration (handled outside .NET images)
+nginx/
+docker-compose*.yml
 
 # Host-mounted runtime logs & uploaded tenant files
 logs/
