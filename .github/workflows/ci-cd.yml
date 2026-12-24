@@ -1,4 +1,4 @@
-﻿name: Multi-Repo CI/CD & GHCR Build
+name: Multi-Repo CI/CD & GHCR Build
 
 on:
   push:
@@ -68,8 +68,8 @@ jobs:
           cat << 'EOF' > saas-stores/.env
           ASPNETCORE_ENVIRONMENT=Production
           ROOT_DOMAIN=tenetors.com
-          MSSQL_IMAGE=https://microsoft.com
-          MCR_REGISTRY=https://microsoft.com
+          MSSQL_IMAGE=mcr.microsoft.com/mssql/server:2022-latest
+          MCR_REGISTRY=mcr.microsoft.com
           IDENTITY_DB_NAME=IdentityDatabase
           TENANT_DB_NAME=CloneTenantDatabase
           LOG_DB_NAME=LogDatabase
@@ -101,8 +101,18 @@ jobs:
           PROV_DIR="${{ steps.prov_dir.outputs.dir }}"
           sleep 20
           docker ps -a
-          if [ $(docker ps --filter "status=exited" -q | wc -l) -gt 0 ]; then
-            echo "One or more containers exited unexpectedly!"
+
+          MIGRATOR_EXIT=$(docker inspect -f '{{.State.ExitCode}}' saas-db-migrator || echo "1")
+          if [ "$MIGRATOR_EXIT" != "0" ]; then
+            echo "saas-db-migrator failed with exit code $MIGRATOR_EXIT!"
+            docker logs saas-db-migrator
+            exit 1
+          fi
+
+          FAILED_CONTAINERS=$(docker ps -a --filter "status=exited" --format '{{.Names}} {{.ExitCode}}' | grep -v '^saas-db-migrator 0$' || true)
+          if [ -n "$FAILED_CONTAINERS" ]; then
+            echo "One or more containers exited unexpectedly:"
+            echo "$FAILED_CONTAINERS"
             docker compose -f "$PROV_DIR/docker-compose.yml" logs
             docker compose -f saas-stores/docker-compose.yml logs
             exit 1
@@ -200,7 +210,7 @@ jobs:
         if: github.ref == 'refs/heads/master'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin test:test || git branch test
           git checkout test
           git merge --ff-only origin/master
@@ -212,7 +222,7 @@ jobs:
         if: github.ref == 'refs/heads/production'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           TAG_NAME="prod-$(date +'%Y.%m.%d')-${GITHUB_RUN_NUMBER}"
           git tag "$TAG_NAME"
           git push origin "$TAG_NAME"
