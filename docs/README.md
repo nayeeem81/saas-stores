@@ -1,10 +1,10 @@
-﻿ 
+ 
 <img width="1765" height="783" alt="tensor-lens-adjusted5" src="https://github.com/user-attachments/assets/f24c4262-3f22-49de-86a6-ef37ab839cfc" />
 
 
 # Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
 
-[Deployment & Operations Runbook](DEPLOYMENT.md) â€¢ [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) â€¢ [Domain Models & Database Architecture](DOMAIN-MODELS.md) â€¢ [Authentication & Onboarding Runbook](AUTH-TESTING.md) â€¢ [YouTube Playlist](https://youtube.com) â€¢ [Code Fostering (GitHub Repository)](#code-fostering-github-repository) â€¢ [Author Note](#author-note)
+[Deployment & Operations Runbook](DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) • [Domain Models & Database Architecture](DOMAIN-MODELS.md) • [Authentication & Onboarding Runbook](AUTH-TESTING.md) • [YouTube Playlist](https://youtube.com) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
 
 
 
@@ -16,7 +16,7 @@
 - [Middleware Pipeline & Tenant Isolation Architecture](MIDDLEWARE_PIPELINE-v3.md)
 - [Domain Models & Database Architecture](DOMAIN-MODELS.md)
 - [Authentication & Onboarding Verification Runbook](AUTH-TESTING.md)
-- [Quick Start â€” Installation & Setup](#quick-start--installation--setup)
+- [Quick Start — Installation & Setup](#quick-start--installation--setup)
 - [Architecture & Tutorial Notes](#architecture--tutorial-notes)
 - [Progress & Timeline (Condensed)](#progress--timeline-condensed)
 - [Contact & License](#contact--license)
@@ -30,7 +30,7 @@ This repository contains a multi-tenant store implementation using ASP.NET Core 
 The project is intended as a template and learning resource for building multi-tenant SaaS applications with practical guidance on configuration, tenant isolation, and deployment.
 
 ## Store Features
-- Tenant hosting modes: domain, subdomain, subdirectory â€” tenant resolution by middleware. (domain is tested) [Domain resolved & Isolated Page Settings](https://youtu.be/f5OsQIjiqWQ?si=XAH71ESAGATMIPXZ)
+- Tenant hosting modes: domain, subdomain, subdirectory — tenant resolution by middleware. (domain is tested) [Domain resolved & Isolated Page Settings](https://youtu.be/f5OsQIjiqWQ?si=XAH71ESAGATMIPXZ)
 - Tenant home page: public storefront per tenant with theme, [logo](https://youtu.be/mAzMkRouGys?si=xTOPki61ezr8ik5v), hero/banner, and contact info. [Home Page](https://youtu.be/-LjX4LwCpa8?si=WelrB2nSTxWe89Zm)
 - Page settings (tenant-scoped): store name, description, contact, localization, theme selection, and custom pages (organize the home page with own products and template panles (drag & drop & panel arrange).
 [Configure Home Page (using templates) - Tenant 2](https://youtu.be/HKa_ty44JhI)
@@ -54,7 +54,7 @@ Notes:
 - Keep cache keys and cookie names tenant-scoped (include `TenantId`).
 - Ensure admin operations are protected by the tenant authorization policy.
 
-## Quick Start â€” Installation & Setup
+## Quick Start — Installation & Setup
 1) [Step 1: VS 2026 Download](https://youtu.be/JX4WnexPvPE) 
 2) [Step 2.0 Download SQL Server Express](https://youtu.be/mvb8XGVaHDQ?si=d-hAprSIAfwubz_R)
 3) [Step 2.1 SQL Server (For Exploration)](https://youtu.be/n7fg_V2-5FU?si=JBN0xZxoC2l0_qSJ)
@@ -90,7 +90,7 @@ Notes
 - Identity is integrated and uses a shared database for identity and business entities.
 - Tenant resolution is domain-based by default (local testing supported). The code includes query filters and middleware hooks to enforce tenant isolation.
 
-Quick example â€” run the worker locally
+Quick example — run the worker locally
 
 1. Ensure appsettings.Development.json contains a valid connection string and SmtpSettings.
 2. Start the database (localdb or Docker container).
@@ -108,7 +108,7 @@ This document explains the composition of the ASP.NET Core entry pipeline (Progr
 - Provide file-by-file explanations for each middleware and dependent service referenced from Program.cs
 - Provide diagrams that explain request flow and token refresh flow
 
-## Program.cs â€” overview
+## Program.cs — overview
 
 Key responsibilities performed in Program.cs:
 - Build WebApplication and configure Kestrel to read from configuration
@@ -678,7 +678,7 @@ Integration & Risks
 
 - Ensure JwtBearer's OnMessageReceived accepts a principal created by ITokenService.ValidateAndDecryptToken (the implementation sets context.Principal + context.Success()).
 - Token rotation requires both: (a) middleware to place rotated access token where JwtBearer will find it (cookie or context.Items) and (b) JwtBearer to check that location. This repo implements both.
-- Mutating SessionOptions.Value.Cookie.Name per-request is used intentionally but be aware it mutates a shared object â€” consider a request-scoped wrapper to avoid concurrency surprises.
+- Mutating SessionOptions.Value.Cookie.Name per-request is used intentionally but be aware it mutates a shared object — consider a request-scoped wrapper to avoid concurrency surprises.
 
 References / files inspected
 
@@ -707,7 +707,7 @@ References / files inspected
 
 - May 2026: Began migration from legacy .NET Framework 4.6 to ASP.NET Core. Evaluated Identity membership and cross-platform support.
 - June 2026: Modernized the solution; targeted .NET 8 after resolving package compatibility and build issues.
-- Julyâ€“Sep 2026: Focused on multi-tenant architecture, query filters, middleware, and deployment considerations.
+- July–Sep 2026: Focused on multi-tenant architecture, query filters, middleware, and deployment considerations.
 
 ## Code Fostering (GitHub Repository):  
 
@@ -848,7 +848,7 @@ When your browser opens that WebSocket connection in the browser inspect (web to
 
 ## Why does the middleware order pipeline and configure headers Is very important? 
 
-Because Kestrel sits behind Nginx, it does not naturally know what domain the user typed into their browserâ€”it only sees localhost:52899. 
+Because Kestrel sits behind Nginx, it does not naturally know what domain the user typed into their browser—it only sees localhost:52899. 
 
 This is exactly why that line at the very top of your request pipeline is so critical: 
 
@@ -903,7 +903,7 @@ cd D:\nginx-1.31.3\conf
 
 Start-Process .\nginx.exe\ 
 
-Start-Process -FilePath "D:\nginx-1.31.3\nginx.exe" -ArgumentList "-s reload" -NoNewWindow â€“Wait 
+Start-Process -FilePath "D:\nginx-1.31.3\nginx.exe" -ArgumentList "-s reload" -NoNewWindow –Wait 
 
 .\nginx.exe -s stop 
 ```
