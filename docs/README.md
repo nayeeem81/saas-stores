@@ -1,10 +1,10 @@
- 
+﻿ 
 <img width="1765" height="783" alt="tensor-lens-adjusted5" src="https://github.com/user-attachments/assets/f24c4262-3f22-49de-86a6-ef37ab839cfc" />
 
 
 # Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
 
-[Deployment & Operations Runbook](DEPLOYMENT.md) • [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) • [Domain Models & Database Architecture](DOMAIN-MODELS.md) • [Authentication & Onboarding Runbook](AUTH-TESTING.md) • [YouTube Playlist](https://youtube.com) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
+[Deployment & Operations Runbook](DEPLOYMENT.md) â€¢ [Middleware Pipeline & Security Architecture](MIDDLEWARE_PIPELINE-v3.md) â€¢ [Domain Models & Database Architecture](DOMAIN-MODELS.md) â€¢ [Authentication & Onboarding Runbook](AUTH-TESTING.md) â€¢ [YouTube Playlist](https://youtube.com) â€¢ [Code Fostering (GitHub Repository)](#code-fostering-github-repository) â€¢ [Author Note](#author-note)
 
 
 
@@ -16,7 +16,7 @@
 - [Middleware Pipeline & Tenant Isolation Architecture](MIDDLEWARE_PIPELINE-v3.md)
 - [Domain Models & Database Architecture](DOMAIN-MODELS.md)
 - [Authentication & Onboarding Verification Runbook](AUTH-TESTING.md)
-- [Quick Start — Installation & Setup](#quick-start--installation--setup)
+- [Quick Start â€” Installation & Setup](#quick-start--installation--setup)
 - [Architecture & Tutorial Notes](#architecture--tutorial-notes)
 - [Progress & Timeline (Condensed)](#progress--timeline-condensed)
 - [Contact & License](#contact--license)
@@ -30,7 +30,7 @@ This repository contains a multi-tenant store implementation using ASP.NET Core 
 The project is intended as a template and learning resource for building multi-tenant SaaS applications with practical guidance on configuration, tenant isolation, and deployment.
 
 ## Store Features
-- Tenant hosting modes: domain, subdomain, subdirectory — tenant resolution by middleware. (domain is tested) [Domain resolved & Isolated Page Settings](https://youtu.be/f5OsQIjiqWQ?si=XAH71ESAGATMIPXZ)
+- Tenant hosting modes: domain, subdomain, subdirectory â€” tenant resolution by middleware. (domain is tested) [Domain resolved & Isolated Page Settings](https://youtu.be/f5OsQIjiqWQ?si=XAH71ESAGATMIPXZ)
 - Tenant home page: public storefront per tenant with theme, [logo](https://youtu.be/mAzMkRouGys?si=xTOPki61ezr8ik5v), hero/banner, and contact info. [Home Page](https://youtu.be/-LjX4LwCpa8?si=WelrB2nSTxWe89Zm)
 - Page settings (tenant-scoped): store name, description, contact, localization, theme selection, and custom pages (organize the home page with own products and template panles (drag & drop & panel arrange).
 [Configure Home Page (using templates) - Tenant 2](https://youtu.be/HKa_ty44JhI)
@@ -54,7 +54,7 @@ Notes:
 - Keep cache keys and cookie names tenant-scoped (include `TenantId`).
 - Ensure admin operations are protected by the tenant authorization policy.
 
-## Quick Start — Installation & Setup
+## Quick Start â€” Installation & Setup
 1) [Step 1: VS 2026 Download](https://youtu.be/JX4WnexPvPE) 
 2) [Step 2.0 Download SQL Server Express](https://youtu.be/mvb8XGVaHDQ?si=d-hAprSIAfwubz_R)
 3) [Step 2.1 SQL Server (For Exploration)](https://youtu.be/n7fg_V2-5FU?si=JBN0xZxoC2l0_qSJ)
@@ -90,7 +90,7 @@ Notes
 - Identity is integrated and uses a shared database for identity and business entities.
 - Tenant resolution is domain-based by default (local testing supported). The code includes query filters and middleware hooks to enforce tenant isolation.
 
-Quick example — run the worker locally
+Quick example â€” run the worker locally
 
 1. Ensure appsettings.Development.json contains a valid connection string and SmtpSettings.
 2. Start the database (localdb or Docker container).
@@ -108,7 +108,7 @@ This document explains the composition of the ASP.NET Core entry pipeline (Progr
 - Provide file-by-file explanations for each middleware and dependent service referenced from Program.cs
 - Provide diagrams that explain request flow and token refresh flow
 
-## Program.cs — overview
+## Program.cs â€” overview
 
 Key responsibilities performed in Program.cs:
 - Build WebApplication and configure Kestrel to read from configuration
@@ -428,7 +428,7 @@ Important: TokenRefreshMiddleware sets context.Items["JwtBearer:Token"] so JwtBe
 
 The following section replaces the original "missing items" list by documenting where each Program.cs extension method was located in the repository and providing a short representative excerpt. It also consolidates the JWT access/refresh rotation flow and provides an ASCII sequence diagram and integration notes.
 
-Located extension methods (Program.cs → implementation)
+Located extension methods (Program.cs â†’ implementation)
 
 Below are every extension method referenced from Main.WebAppCore/Program.cs with the file path and a short representative excerpt (3-8 lines) showing the implementation signature and core registration.
 
@@ -598,7 +598,7 @@ Below are every extension method referenced from Main.WebAppCore/Program.cs with
 	}
 	```
 
-Token-based auth: consolidated login → refresh (rotation) → logout flow
+Token-based auth: consolidated login â†’ refresh (rotation) â†’ logout flow
 
 High-level behavior across Controller, Middleware, and Authentication setup:
 
@@ -678,7 +678,7 @@ Integration & Risks
 
 - Ensure JwtBearer's OnMessageReceived accepts a principal created by ITokenService.ValidateAndDecryptToken (the implementation sets context.Principal + context.Success()).
 - Token rotation requires both: (a) middleware to place rotated access token where JwtBearer will find it (cookie or context.Items) and (b) JwtBearer to check that location. This repo implements both.
-- Mutating SessionOptions.Value.Cookie.Name per-request is used intentionally but be aware it mutates a shared object — consider a request-scoped wrapper to avoid concurrency surprises.
+- Mutating SessionOptions.Value.Cookie.Name per-request is used intentionally but be aware it mutates a shared object â€” consider a request-scoped wrapper to avoid concurrency surprises.
 
 References / files inspected
 
@@ -707,7 +707,7 @@ References / files inspected
 
 - May 2026: Began migration from legacy .NET Framework 4.6 to ASP.NET Core. Evaluated Identity membership and cross-platform support.
 - June 2026: Modernized the solution; targeted .NET 8 after resolving package compatibility and build issues.
-- July–Sep 2026: Focused on multi-tenant architecture, query filters, middleware, and deployment considerations.
+- Julyâ€“Sep 2026: Focused on multi-tenant architecture, query filters, middleware, and deployment considerations.
 
 ## Code Fostering (GitHub Repository):  
 
@@ -768,7 +768,7 @@ SOFTWARE.
 
 # Multi-Tenant ASP.NET Core .NET 8.0 (Multi-Tenant SAAS)
 
-## 🥃 Run Code in your Laptop (28 Aug 2026)
+## ðŸ¥ƒ Run Code in your Laptop (28 Aug 2026)
 
 ### 1. One Hour Video for Kids to a Cook (kitchen) or a Computer User from any Discipline follow the steps; You can run the Application in your Laptop.
 ### 2. It means, it is easy. Do not get scared to setup the code and tools in the laptop.
@@ -781,17 +781,17 @@ This document describes the execution sequence and structural design of the HTTP
 [Multi-Tenant ASP.NET Core Middleware Pipeline Architecture - Latest](https://github.com/nayeeem81/Main/wiki/.NET-8.0-Pipeline-(Progrm.cs)))
 
    1. HTTP Request
-   2. Error & TLS Enforcement        ──► StatusCodePages, HttpsRedirection
-   3. Edge Security (CORS)           ──► Appends headers before any terminal handlers
-   4. Static Asset Optimization      ──► WebOptimizer, StaticFiles (Bypasses Tenancy/Auth)
-   5. Endpoint Identification        ──► UseRouting (Enables Endpoint Metadata Inspection)
-   6. Tenancy Context Layer          ──► TenantResolver (Stores TenantId in HttpContext.Items)
-   7. Isolated Session Layer         ──► TenantSessionCookie, UseSession (Tenant-Scoped)
-   8. Context Localization           ──► CustomLocalization (Tenant-Configured Culture)
-   9. Refresh Token                  ──► Recreate access token when expired or Browser reopens 
-   10. Security Auth Matrix          ──► Authentication, TokenValidation, Authorization
-   11. Anti-Exploit & Optimization   ──► Antiforgery, OutputCache (Context-Aware)
-   12. Endpoint Controllers          ──► MapControllers, MapControllerRoute
+   2. Error & TLS Enforcement        â”€â”€â–º StatusCodePages, HttpsRedirection
+   3. Edge Security (CORS)           â”€â”€â–º Appends headers before any terminal handlers
+   4. Static Asset Optimization      â”€â”€â–º WebOptimizer, StaticFiles (Bypasses Tenancy/Auth)
+   5. Endpoint Identification        â”€â”€â–º UseRouting (Enables Endpoint Metadata Inspection)
+   6. Tenancy Context Layer          â”€â”€â–º TenantResolver (Stores TenantId in HttpContext.Items)
+   7. Isolated Session Layer         â”€â”€â–º TenantSessionCookie, UseSession (Tenant-Scoped)
+   8. Context Localization           â”€â”€â–º CustomLocalization (Tenant-Configured Culture)
+   9. Refresh Token                  â”€â”€â–º Recreate access token when expired or Browser reopens 
+   10. Security Auth Matrix          â”€â”€â–º Authentication, TokenValidation, Authorization
+   11. Anti-Exploit & Optimization   â”€â”€â–º Antiforgery, OutputCache (Context-Aware)
+   12. Endpoint Controllers          â”€â”€â–º MapControllers, MapControllerRoute
 
 
 # Core Structural Rules & Dependencies
@@ -829,39 +829,39 @@ This document describes the execution sequence and structural design of the HTTP
 
 # Kestrel server
 
-- The Kestrel server is the lightweight (🔄100% tested), cross-platform (windows 🔄100% tested), high-performance (🔄100% tested) web server built directly into .NET.  
-- When the multi-tenant .NET 8.0 web application runs, Kestrel acts as the inner server that directly hosts the app code and handles raw network connections (like HTTP and WebSockets 🔄100% tested). 
+- The Kestrel server is the lightweight (ðŸ”„100% tested), cross-platform (windows ðŸ”„100% tested), high-performance (ðŸ”„100% tested) web server built directly into .NET.  
+- When the multi-tenant .NET 8.0 web application runs, Kestrel acts as the inner server that directly hosts the app code and handles raw network connections (like HTTP and WebSockets ðŸ”„100% tested). 
 - From the Visual Studio, in the development mode and in the context of testing for multi-tenant architecture development, this is the role of Kestrel server. Here is exactly how Kestrel fits into the multi-tenant setup and why it matters to this current architecture: 
 
 **1. Kestrel's Role in this Architecture** 
-From the Visual studio IDE, when we click the run button (debug menu) for the code in my development environment, Kestrel is the process start running on the machine/laptop (listening on a port like localhost:52899). The kestrel process (🔄100% tested: web server built directly into .NET) is running now and listening. In the power shell, we write commands and run the nginx process (reverse proxy) which listens to (http and https). Then we type to test the multi-tenant custom domains. 
+From the Visual studio IDE, when we click the run button (debug menu) for the code in my development environment, Kestrel is the process start running on the machine/laptop (listening on a port like localhost:52899). The kestrel process (ðŸ”„100% tested: web server built directly into .NET) is running now and listening. In the power shell, we write commands and run the nginx process (reverse proxy) which listens to (http and https). Then we type to test the multi-tenant custom domains. 
 
 # Flow  
 
-In the browser, type and visit https://finearts.test, the request first goes to the local Nginx proxy. Nginx terminates the SSL encryption and proxies (forwards) the raw traffic to Kestrel via HTTP on my web app localhost port (5000). (🔄100% tested). In the solution of the application, we have launchSettings.json, which is configured to listen to 5000. 
+In the browser, type and visit https://finearts.test, the request first goes to the local Nginx proxy. Nginx terminates the SSL encryption and proxies (forwards) the raw traffic to Kestrel via HTTP on my web app localhost port (5000). (ðŸ”„100% tested). In the solution of the application, we have launchSettings.json, which is configured to listen to 5000. 
 
 **"applicationUrl": "http://127.0.0.1:5000"** 
 
 # The Handshake
 
-When your browser opens that WebSocket connection in the browser inspect (web tool), I tested and see, Kestrel is the server that accepts the 101 Switching Protocols handshake and holds the TCP pipe open to process your background real-time data or development Hot Reload. (🔄100% tested) 
+When your browser opens that WebSocket connection in the browser inspect (web tool), I tested and see, Kestrel is the server that accepts the 101 Switching Protocols handshake and holds the TCP pipe open to process your background real-time data or development Hot Reload. (ðŸ”„100% tested) 
 
 ## Why does the middleware order pipeline and configure headers Is very important? 
 
-Because Kestrel sits behind Nginx, it does not naturally know what domain the user typed into their browser—it only sees localhost:52899. 
+Because Kestrel sits behind Nginx, it does not naturally know what domain the user typed into their browserâ€”it only sees localhost:52899. 
 
 This is exactly why that line at the very top of your request pipeline is so critical: 
 
 **_ = app.UseForwardedHeaders(forwardedHeadersOptions);** 
  
 
-This line forces Kestrel to read the proxy headers passed by Nginx (X-Forwarded-Host). It forces Kestrel to override its own local port data and rewrite the internal request context host to finearts.test or lifestyles.test. Without this, TenantResolverHandlingMiddleware would only ever see localhost from Kestrel, and your cache lookups would fail. (🔄100% tested) 
+This line forces Kestrel to read the proxy headers passed by Nginx (X-Forwarded-Host). It forces Kestrel to override its own local port data and rewrite the internal request context host to finearts.test or lifestyles.test. Without this, TenantResolverHandlingMiddleware would only ever see localhost from Kestrel, and your cache lookups would fail. (ðŸ”„100% tested) 
 
 **Kestrel Optimization for Multi-Tenancy** 
 
-- Kestrel handles thousands (tested but not thousands, performed well 🔄100% tested) of simultaneous connections (🔄100% tested) with almost zero overhead, making it highly efficient for multi-tenant applications.  
-- It is designed to be paired with a reverse proxy (like Nginx) in production. (🔄100% tested) 
-- Nginx handles public-facing responsibilities (SSL certificate management (🔄100% tested), DDoS protection (🔄100% tested), static file caching. 
+- Kestrel handles thousands (tested but not thousands, performed well ðŸ”„100% tested) of simultaneous connections (ðŸ”„100% tested) with almost zero overhead, making it highly efficient for multi-tenant applications.  
+- It is designed to be paired with a reverse proxy (like Nginx) in production. (ðŸ”„100% tested) 
+- Nginx handles public-facing responsibilities (SSL certificate management (ðŸ”„100% tested), DDoS protection (ðŸ”„100% tested), static file caching. 
 - Kestrel handles core application logic (running middlewares, managing Session (tenant isolated session) and processing database queries (tenant query isolation), Jwt Authentication (tenant isolated) global anti forgery validation. 
 
 # Nginx (Localhost with Custom Domains)
@@ -903,7 +903,7 @@ cd D:\nginx-1.31.3\conf
 
 Start-Process .\nginx.exe\ 
 
-Start-Process -FilePath "D:\nginx-1.31.3\nginx.exe" -ArgumentList "-s reload" -NoNewWindow –Wait 
+Start-Process -FilePath "D:\nginx-1.31.3\nginx.exe" -ArgumentList "-s reload" -NoNewWindow â€“Wait 
 
 .\nginx.exe -s stop 
 ```
@@ -921,11 +921,11 @@ cd ssl
 
 
 
-# 🏬🛍️Shopping Mall Web App (Multi-Tenant SaaS)
+# ðŸ¬ðŸ›ï¸Shopping Mall Web App (Multi-Tenant SaaS)
 
-**We are developing a multi-tenant stores web application. A store is called tenant ⇄ A tenant is a store. (vice versa)** 
+**We are developing a multi-tenant stores web application. A store is called tenant â‡„ A tenant is a store. (vice versa)** 
 
-## **🛍️store is a 🛍️shop inside 🏬shopping mall**
+## **ðŸ›ï¸store is a ðŸ›ï¸shop inside ðŸ¬shopping mall**
 
 The owner of the shop/store can be a legitimate business (with a trade license) or individual (not a professional seller, a freelance seller using the store for his or her own product selling purpose).  We treat the tenant as a shop. Anyone registering in the multitenant web application is the admin of a shop. The registration is for the shop with an email address from the multi-tenant portal:
 
@@ -933,17 +933,17 @@ The owner of the shop/store can be a legitimate business (with a trade license) 
 
 The registration is for the shop with an email address from the portal (example: www.tenantors.com). An email can be used for multiple tenants. Just like a single sign in across all tenants. Read followng for understanding the detail, about the multi-tenant web application. We explain first, the application related keywords and objects. We must undertand them to get a complete view about the concept & story of the multi-tenant SaaS.
 
-## Tenant🛍️ & User🔑 
+## TenantðŸ›ï¸ & UserðŸ”‘ 
 
 ## Further Details To Understand the story better next...
 
-## 1. 🛍️Tenants:
+## 1. ðŸ›ï¸Tenants:
 Tenants are a shop. Tenant is created with an email address. The person who owns the email address is the first admin user of the shop, may be the owner. He can create it on behalf of the owner.
 
-### 2. 🔑Users:
+### 2. ðŸ”‘Users:
 Initial tenant creation, this multi-tenant web application; assigns the user (email) as an admin of the shop. Then, he/she can add more users by invitation (email) link. A user can own multiple Tenant with the same email address. He/she can work under a Tenant (from an invite) keeping his/her own tenants. A user can work for multiple tenants with one email address.
 
-## 🛍️Tenant Types (According to Hosting Plan)
+## ðŸ›ï¸Tenant Types (According to Hosting Plan)
 
 <img width="758" height="152" alt="RootWebToAlphaBetaPath" src="https://github.com/user-attachments/assets/f666510e-8ec9-45e2-a44c-915d8b6d81da" />
 
@@ -963,7 +963,7 @@ After creating a tenant, the user can add a sub domain for the tenant under the 
 **Unique username is the name of the subdirectory**
 After creating a tenant, the user by default gets a directory for the tenant under the web application domain. The sub directory will be created by the unique username during the creation of the Tenant. The tenants use their subdirectory-based URL and use the multi-tenant web application provided with shop-related features.
 
-## 👤Login approach
+## ðŸ‘¤Login approach
 Tenant is registered by an user email. Verify email link sent upon registration form submission. User gets admin role and a subdirectory for the tenant (default). He/She must must verify the registered email to activate the tenant account. 
 
 Tenant user can login and access the store work space only using verified email.
@@ -972,25 +972,25 @@ Tenant user can login and access the store work space only using verified email.
 
 1. After successful Login, the tenant admin can add a domain for his own store. Once the domain is configured, the user can login from there own domain.
 
-🆔🪪www.kaiassociates.com
+ðŸ†”ðŸªªwww.kaiassociates.com
 
 2. After successful Login, the tenant admin can configure the subdomain in the website. They will get a sub domain for his store. the user will continue login from the same website or with the subdomain website.
 
-📲🪪www.kaiassociates.tenantors.com
+ðŸ“²ðŸªªwww.kaiassociates.tenantors.com
 
 3. After successful Login, the tenant admin can configure the domain or subdomain in the website. They will get a domain/sub domain for his store. Otherwise the user from default subdirectory workspace continue login from the same website.
 
-🏢🪪www.tenantors.com/kaiassociates
+ðŸ¢ðŸªªwww.tenantors.com/kaiassociates
 
 ## Summary:
 
-## 🛍️ Tenant View:
+## ðŸ›ï¸ Tenant View:
 In the above three cases: it is the way how the tenant (store) users will login, use their own work space and how customers will find their online store. The tenants may boost their online presence using media, social media or use web url in a name card.
 
-## 🛠️Technical View:
+## ðŸ› ï¸Technical View:
 It will confirm the isolation of the store identity and their  independent work space for each tenant inside the multi tenant web application.
 
-## 🛍️Tenant Work Space
+## ðŸ›ï¸Tenant Work Space
 
 ## Tenant Shop Website (URL):
 
@@ -1000,31 +1000,31 @@ It will confirm the isolation of the store identity and their  independent work 
 
 **You plan in similar concept: the way the owner and managers plan, design interior and arrange products of a shop to display!**
 
-## 🏢 Store Features (Tenant):
+## ðŸ¢ Store Features (Tenant):
 
-1. **🏢🔄(80%) Tenant Profile: (domain setup / buy domain, invite users)**   
-2. **🔒🔄(100%) Security & Isolation: Manage user account and change password**                    
-3. **📦🔄(100%) Product Manager: Manage Products (add, edit, delete, view) with admin dashboard**                  
-4. **🖼️🔄(100%) Advertisement Manager: (create ads with images, texts, links)** 
-5. **🎛️🔄(100%) Page Manager: (small CMS to organize the products and ads with different templates)**
-6. **🛒🟥(0%)Shopping Cart and Order Processing: (Pending Development**
-7. **📝🟥(0%)Payment Manager: (Pending Development)**
+1. **ðŸ¢ðŸ”„(80%) Tenant Profile: (domain setup / buy domain, invite users)**   
+2. **ðŸ”’ðŸ”„(100%) Security & Isolation: Manage user account and change password**                    
+3. **ðŸ“¦ðŸ”„(100%) Product Manager: Manage Products (add, edit, delete, view) with admin dashboard**                  
+4. **ðŸ–¼ï¸ðŸ”„(100%) Advertisement Manager: (create ads with images, texts, links)** 
+5. **ðŸŽ›ï¸ðŸ”„(100%) Page Manager: (small CMS to organize the products and ads with different templates)**
+6. **ðŸ›’ðŸŸ¥(0%)Shopping Cart and Order Processing: (Pending Development**
+7. **ðŸ“ðŸŸ¥(0%)Payment Manager: (Pending Development)**
 
-# 👑Conecpt Of The Story
+# ðŸ‘‘Conecpt Of The Story
 You have a business with a valid trade license and do business professionally. You can register to open a shop. To open a shop, you need an email address to register. You are the owner of the shop. You are the admin on the shop website.
 
 You have staff in your business. After registering at the shop, you can add staff with an invite link. You need to provide the email address of the staff to work for your online shop. You are the administrator of the shop. You can invite staff to join. You can add an invitation to join as an admin or a manager.
 
 The staff can accept or reject your invitation to join. If the staff accepts your invitation, they must have an account on the multi-tenant web application. Your invitation will create his account in the application. An email will be sent from the Web Application to verify his/her email address. Once he/she verifies the link in his/her email inbox, he/she can login with the email and password in your shop.  Based on the type of invitation, the staff can perform specific tasks of the shop.
 
-# ☁️🐧Hosting Environment
-**☁️VPS With 🐧Linux Environment**
+# â˜ï¸ðŸ§Hosting Environment
+**â˜ï¸VPS With ðŸ§Linux Environment**
 
-**🌐➡️**     **Nginx Reverce Proxy🔒🛡️➡️**     **Router to Web App🖥️**
+**ðŸŒâž¡ï¸**     **Nginx Reverce ProxyðŸ”’ðŸ›¡ï¸âž¡ï¸**     **Router to Web AppðŸ–¥ï¸**
 
 He/she will go to the link of the tenant URL; browser sends the request to the server (multi-tenant shopping host). Multi-tenant web application hosted on a Linux VPS: Nginx reverse proxy receives the request and acts as router for Multi-Tenant Web Application. This layer of security is a Sheild for the shopping host.
 
-**Internet🌐➡️**     **Nginx Reverce Proxy🔒🛡️🔀**     **Load Balance🖥️🖥️🖥️**
+**InternetðŸŒâž¡ï¸**     **Nginx Reverce ProxyðŸ”’ðŸ›¡ï¸ðŸ”€**     **Load BalanceðŸ–¥ï¸ðŸ–¥ï¸ðŸ–¥ï¸**
 
 Nginx convert https (encrypted) requests to http (decrypted) requests, Routing for (domain, sub domain) tenants to the host, Scale during high traffic times as load balancer, by shop visitors to multiple instances of VPS or different ports of the same VPS, limit the request per tenant to stop crashing the server by any abusive user or DDOS attack. The response from the shopping host is again encrypted and returned to the browser by Nginx.
 
@@ -1032,19 +1032,19 @@ Nginx convert https (encrypted) requests to http (decrypted) requests, Routing f
 
 1. In that consideration, my data infrastructure (Model, Repository) is self-registered. This project has zero dependency over any Data Transfer Object or View Model.
 2. Again, the service never communicates with the presentation layer with the Entity Models. They talk with Data Infrastructure in entity and business models.
-3. While communicating with the Presentation layer (web project), they use business objects which have no connection or tracking with Data Infrastructure. This technique provides the application database more secure because in any mistake, code doesn’t have any chances to alter or change.
-4. Since the Data Infrastructure is self-registered, we don’t need to keep any references for Data Infrastructure. We can even remove the Connection strings as well. We are using Code First Migration using Entity Framework Core. The migrator console app can take care of migrations and update the database.  (But currently, we are keeping the connetin string in web app project)
+3. While communicating with the Presentation layer (web project), they use business objects which have no connection or tracking with Data Infrastructure. This technique provides the application database more secure because in any mistake, code doesnâ€™t have any chances to alter or change.
+4. Since the Data Infrastructure is self-registered, we donâ€™t need to keep any references for Data Infrastructure. We can even remove the Connection strings as well. We are using Code First Migration using Entity Framework Core. The migrator console app can take care of migrations and update the database.  (But currently, we are keeping the connetin string in web app project)
 5. The repository works with the entities only in the Data Infrastructure. The Data Infrastructure has two projects (Main. Infrastructure and Main. Model).
 6. They communicate with the Service layer (Project) happens using (Data Model & Entity Model) with the Data Infrastructure. Service sends Entity Model (for saving or update). The returned queries from the Data Infrastructure are re-created with new objects which have no connection with the database and entity model. It means communication initiates and closes inside the servers.
 7. Browsers are not displayed with the model which the service project sends. They see and communicate with the controller and end points with the View Model. This is in the web project (presentation).
 8. The service registrations, middleware is self-contained and reusable using dependency extensions. The parameters (connection string) are provided from the appsettigs.json from the web project.  
 
-# 🚩Concerns For The 🛍️Tenant (Isolation)
+# ðŸš©Concerns For The ðŸ›ï¸Tenant (Isolation)
 **This SaaS Multi-Tenant Architecture: Each Tenant uses one application and one shared database & shared static resource files.**
 
 Multi-Tenant applications often suffer from data leaks, which is an error because of the problem of isolation from one tenant to another. It is a challenge to address and solve, while designing the SaaS architecture. If the application architecture and cross cutting concerns, clean separation in code are implemented and configured properly; the tenant will not face data Leake, unauthorized access and security risks. We took the measures which are practiced in industry for such SaaS implementation. We addressed the isolation in the database level, implemented configuration for the authentication and authorization with Json Web Token (Jwt) which is secure and robust. Tenant and their data are safe in this multi-tenant Saas Web Application.
 
-## ✅Isolation SaaS Architecture Solution
+## âœ…Isolation SaaS Architecture Solution
 1. The shared database is partitioned using a global query filter in the database level using the resolved tenant id. Tenants use the database tables where only their records are present. Queries are done against the tenant records only. Other tenants' records are not available for the current tenant to query because of the global filter restrictions. This data isolation is done by tenant resolving middleware using a scoped tenant setting service.
 2. The User has to prove that he/she is a user of the resolved tenant. Tenant security middleware validates the resolved tenant's id with the encrypted user's tenant claim as proof. Tenant information is isolated from users from other tenants.
 
@@ -1128,31 +1128,31 @@ See the Web App Project Folder Structure:
 1. **For the domain ad sub domain based tenants:** always get the default route bacause of the technology (asp.net core mvc). It is the defaut routeing middleware behavior in .Net 8.0 multi tennat SaaS.
 2. **For the Sub Direcoty tenants:** we need to use extra measure to either rewire the the base path to perorm the defaut behavior. Or implement the per tennat directory which we explained earlier. Technically, the tenant who use sub directory (www.tenantors.com/tt  khai, here ttkhai is the tenant), we are rewriteing the base path to tenantors.com/ inside the route pipeline, so the route donot consider the ttkhai as an end point. It will search for the end point but actualy, this is the name of the tenant. We are doing url rewrite touse the default route. As a reasult the  applcation is serving same dynamic and static and resources forsame one instance. From same same site.css forall tenants. We make the colors dynamic using the global variable to create themes.
 
-# Multi Tenant Architecture 🔄(100%) 🟥(0%)
+# Multi Tenant Architecture ðŸ”„(100%) ðŸŸ¥(0%)
 
 ## SaaS Cross-Cutting Concerns 
 In a .NET Software-as-a-Service (SaaS) architecture, cross-cutting concerns represent technical functionalities that span your entire system and must execute across various endpoints, layers, or microservices without altering the core business rules. In a multi-tenant SaaS application, these concerns become highly critical because they must almost always be evaluated in the context of a specific tenant.Core 
 
 **SaaS Cross-Cutting Concerns:**
-1. **Tenant Resolution:** Identifying the tenant from headers, subdomains, or access tokens on every incoming HTTP request.🔄(100%)
-2. **Data Isolation:** Dynamically appending global query filters or swapping out connection strings based on the resolved tenant ID.🔄(100%)
-3. **Authentication & Authorization:** Ensuring users are authenticated globally and verified for specific tenant-level permissions or subscription tiers.🔄(100%)
-4. **Feature Management & Billing Flags:** Enabling or disabling code execution branches dynamically according to the tenant’s subscription tier.🟥(0%)
-5. **Structured Logging & Tracing:** Injecting a TenantId attribute into every log context to isolate logs per customer across microservices.🔄(100%)
-6. **Rate Limiting & Throttling:** Restricting request limits at the tenant level to prevent noisy neighbor scenarios.🟥(80%)
-7. **Global Exception Handling:** Mapping all unexpected errors to standardized JSON problem details while hiding internal infrastructure quirks.🔄(100%)
+1. **Tenant Resolution:** Identifying the tenant from headers, subdomains, or access tokens on every incoming HTTP request.ðŸ”„(100%)
+2. **Data Isolation:** Dynamically appending global query filters or swapping out connection strings based on the resolved tenant ID.ðŸ”„(100%)
+3. **Authentication & Authorization:** Ensuring users are authenticated globally and verified for specific tenant-level permissions or subscription tiers.ðŸ”„(100%)
+4. **Feature Management & Billing Flags:** Enabling or disabling code execution branches dynamically according to the tenantâ€™s subscription tier.ðŸŸ¥(0%)
+5. **Structured Logging & Tracing:** Injecting a TenantId attribute into every log context to isolate logs per customer across microservices.ðŸ”„(100%)
+6. **Rate Limiting & Throttling:** Restricting request limits at the tenant level to prevent noisy neighbor scenarios.ðŸŸ¥(80%)
+7. **Global Exception Handling:** Mapping all unexpected errors to standardized JSON problem details while hiding internal infrastructure quirks.ðŸ”„(100%)
 
 ## Structural Implementation Patterns in .NET:
 To adhere to the Single Responsibility Principle and avoid mixing business logic with infrastructure noise, .NET applications use three distinct design patterns to implement these concerns:
 
 1. **Middleware Pipeline** 
-ASP.NET Core Middleware Pipeline: Middleware handles concerns at the outer HTTP level before a request ever reaches your API endpoints. Best used for: Tenant resolution, global rate limiting, global authentication, and top-level exception handling. The Rule of Ordering: The order of your middleware configuration in Program.cs dictates execution. Rate limiting should execute before authentication to conserve server resources, while authentication must run before authorization.🔄(100%) 
+ASP.NET Core Middleware Pipeline: Middleware handles concerns at the outer HTTP level before a request ever reaches your API endpoints. Best used for: Tenant resolution, global rate limiting, global authentication, and top-level exception handling. The Rule of Ordering: The order of your middleware configuration in Program.cs dictates execution. Rate limiting should execute before authentication to conserve server resources, while authentication must run before authorization.ðŸ”„(100%) 
 
 2. **MediatR/Sockets Pipeline Behaviors (Krestel Server behind Nginx Reverses Proxy** 
-If your architecture uses Clean Architecture 🔄(100%) or Vertical Slices 🔄(100%) with the MediatR 🟥(Not Using) library on GitHub. The Nginx Reverse Proxy (two Sockets Pipeline for each Request Pipeline Behaviors 🔄(100%) ) operate as intra-application middleware 🔄(100%). 
+If your architecture uses Clean Architecture ðŸ”„(100%) or Vertical Slices ðŸ”„(100%) with the MediatR ðŸŸ¥(Not Using) library on GitHub. The Nginx Reverse Proxy (two Sockets Pipeline for each Request Pipeline Behaviors ðŸ”„(100%) ) operate as intra-application middleware ðŸ”„(100%). 
 
 3. **EF Core Global Query Filters & Interceptors** 
-When relying on Entity Framework Core, your database access layer can natively manage data separation rules🔄(100%) . Best used for: Automated multi-tenant data filtering🔄(100%) , soft deletes, and automated database auditing🔄(100%)  (such as injecting CreatedByTenantId or timestamp fields)🔄(100%).
+When relying on Entity Framework Core, your database access layer can natively manage data separation rulesðŸ”„(100%) . Best used for: Automated multi-tenant data filteringðŸ”„(100%) , soft deletes, and automated database auditingðŸ”„(100%)  (such as injecting CreatedByTenantId or timestamp fields)ðŸ”„(100%).
 
 
 # Multi-Tenant Implementation 
@@ -1162,22 +1162,22 @@ Monolithic Application & Shared Database
 ## Global Eception Handle (Middleware)
 
 ### **Key Features**
-✅ **Global middleware** - Catches all unhandled exceptions without try-catch blocks 🔄(100%)  
-✅ **Intelligent mapping** - 18 exception types → error codes + HTTP status codes 🔄(100%)  
-✅ **Serilog logging** - 3 log streams (application, errors, JSON) with daily rotation in files. 🔄(100%)  
-✅ **Database persistence** - Stores full context with multi-tenant isolation (application exceptions) 🔄(100%)  
-✅ **Automatic deduplication Keeping** - Repeating exceptions increment counter (counter with extra records) (within 1 hour condition stopped) 🔄(100%)   
-✅ **database indexes** - Optimized for fast queries and filtering 🔄(100%)  
-✅ **Secure** - Excludes auth headers, cookies, API keys; generic user messages 🔄(100%)  
-✅ **Developer Logging API** - export excel 📂 files 🔄(100%)  
-✅ **Multi-tenant** - Automatic tenant scoping via query filters 🔄(100%)  
-✅ **Separate Database for Log Exceptions** 🔄(100%)   
+âœ… **Global middleware** - Catches all unhandled exceptions without try-catch blocks ðŸ”„(100%)  
+âœ… **Intelligent mapping** - 18 exception types â†’ error codes + HTTP status codes ðŸ”„(100%)  
+âœ… **Serilog logging** - 3 log streams (application, errors, JSON) with daily rotation in files. ðŸ”„(100%)  
+âœ… **Database persistence** - Stores full context with multi-tenant isolation (application exceptions) ðŸ”„(100%)  
+âœ… **Automatic deduplication Keeping** - Repeating exceptions increment counter (counter with extra records) (within 1 hour condition stopped) ðŸ”„(100%)   
+âœ… **database indexes** - Optimized for fast queries and filtering ðŸ”„(100%)  
+âœ… **Secure** - Excludes auth headers, cookies, API keys; generic user messages ðŸ”„(100%)  
+âœ… **Developer Logging API** - export excel ðŸ“‚ files ðŸ”„(100%)  
+âœ… **Multi-tenant** - Automatic tenant scoping via query filters ðŸ”„(100%)  
+âœ… **Separate Database for Log Exceptions** ðŸ”„(100%)   
 
-## Authentication 🔄(100%)
+## Authentication ðŸ”„(100%)
 
 **Authentication involves validation, signing in, creating access and refreshing tokens using Jwt and cookies suffixed with resolved TenantId.** 
 
-**Validation**🔄(100%)
+**Validation**ðŸ”„(100%)
 
 - Does the Model State is valid? 
 
@@ -1189,7 +1189,7 @@ Monolithic Application & Shared Database
 
 - Does user email belong to the tenant? 
 
-**🔄(100%) If above validations are successful, then try the user using Identity Sign in Manager to match the password** 
+**ðŸ”„(100%) If above validations are successful, then try the user using Identity Sign in Manager to match the password** 
 
 Use the found user object and password to validate the user's credentials.  
 
@@ -1199,41 +1199,41 @@ Create Short Lived Access Token (Jwt): Using: User Id, Tenant Id and No. Of Minu
 
 Create Long Lived Refresh Token (string): using (Base64 encoding) with a random number (62 bytes long). 
 
-🔄(100%) Create Access Token (Jwt) Cookie 1:  
+ðŸ”„(100%) Create Access Token (Jwt) Cookie 1:  
 
-Name: “.App.AccessToken. {resolved tenant Id}” with Value of the created Jwt Access Token with options: HttpOnly, Secure, Samesite, SameSiteMode.Strict, for 15 minutes and set the path (“/”) to access all pages. 
+Name: â€œ.App.AccessToken. {resolved tenant Id}â€ with Value of the created Jwt Access Token with options: HttpOnly, Secure, Samesite, SameSiteMode.Strict, for 15 minutes and set the path (â€œ/â€) to access all pages. 
 
-🔄(100%) Create Refresh Token Cookie 2:  
+ðŸ”„(100%) Create Refresh Token Cookie 2:  
 
-Name: “.App.RefreshToken. {resolved tenant Id}” with cookie options: HttpOnly, Secure, Samesite, SameSiteMode.Strict, (for 7 days), with path "/account/refresh-token" for accessing refresh end point. 
+Name: â€œ.App.RefreshToken. {resolved tenant Id}â€ with cookie options: HttpOnly, Secure, Samesite, SameSiteMode.Strict, (for 7 days), with path "/account/refresh-token" for accessing refresh end point. 
 
-## Authorization:🔄(100%) 
+## Authorization:ðŸ”„(100%) 
 
 If the user is a valid user in previous step successfully, find the user's role for this tenant.   
 
 Create formatted tenant roles using: UserId, Tenant Id and Tenant Role.  
 
-Create the List of Claims: NameIdentifier: UserId , ClaimTypes.Role: “User”, TenantId: TenantId, TenantRole: “{UserId}: {TenantId}: {TenantRole}”,  UserName: “”, Email: “” 
+Create the List of Claims: NameIdentifier: UserId , ClaimTypes.Role: â€œUserâ€, TenantId: TenantId, TenantRole: â€œ{UserId}: {TenantId}: {TenantRole}â€,  UserName: â€œâ€, Email: â€œâ€ 
 
 Add the IdentityClaim (with claims) to the authenticated User in the Response object. 
 
-## Generate Refresh Tokens (Jwt & String)🔄(100%): 
+## Generate Refresh Tokens (Jwt & String)ðŸ”„(100%): 
 
 **For Authenticated Users**
 
-🔄(100%) Ajax, Fetch with unsafe requests will fail with error status 401 when the access token expires. This error status is captured by the global interceptor in the java script. The Form Submit with full page is verified by Jwt Event and if found that the token expired, it returns the same 401 status error code. The interceptor in each case gets the requested endpoint with the error status code. A refreshing token request may be processed immediately, If the interceptor code is not ready, it puts that error response in a queue.  
+ðŸ”„(100%) Ajax, Fetch with unsafe requests will fail with error status 401 when the access token expires. This error status is captured by the global interceptor in the java script. The Form Submit with full page is verified by Jwt Event and if found that the token expired, it returns the same 401 status error code. The interceptor in each case gets the requested endpoint with the error status code. A refreshing token request may be processed immediately, If the interceptor code is not ready, it puts that error response in a queue.  
 
 The new refresh token generation request is automatically called by the global interceptor of java script. Once the new token is attached to the browser cookie, the failed code is again called by the interceptor code.  
 
-🔄(100%) The file (auth-interceptor.js) is referenced just after the (jquery.min.js) file, in the main layout page. In that file: any failed request from those (for submit, ajax, fetch) is intercepted, kept in queue, request a new token and upon getting the token, it calls the failed method again and keeps the user authenticated and continues the session. Behind the scenes, the above work is done by this global error interceptor for the expired authentication access token.  
+ðŸ”„(100%) The file (auth-interceptor.js) is referenced just after the (jquery.min.js) file, in the main layout page. In that file: any failed request from those (for submit, ajax, fetch) is intercepted, kept in queue, request a new token and upon getting the token, it calls the failed method again and keeps the user authenticated and continues the session. Behind the scenes, the above work is done by this global error interceptor for the expired authentication access token.  
 
-🔄(100%) We added antiforgery middleware default configuration in program.cs. We left the token generation and retrieval over the default MVC middleware. For validation, we use action filters by overwriting the default anti-forgery validation. The token is generated by the middleware; we just paste the helper tag on each page where we use (post, delete, put) methods. MVC does token retrieval when the helper tag is wrapped in the form tag for the full page submit, For the ajax and fetch: we must add a line to fetch/ajax request to send the antiforgery token, back. Fetch/Ajax usually just needs to add an attribute either with credential true or default. One line code added; default behavior is continued. 
+ðŸ”„(100%) We added antiforgery middleware default configuration in program.cs. We left the token generation and retrieval over the default MVC middleware. For validation, we use action filters by overwriting the default anti-forgery validation. The token is generated by the middleware; we just paste the helper tag on each page where we use (post, delete, put) methods. MVC does token retrieval when the helper tag is wrapped in the form tag for the full page submit, For the ajax and fetch: we must add a line to fetch/ajax request to send the antiforgery token, back. Fetch/Ajax usually just needs to add an attribute either with credential true or default. One line code added; default behavior is continued. 
 
-🔄(100%) We have made some changes in the process to do the task dynamically. We made the part of code global (ajax, fetch and form submit). Previously, we used to paste the tag helper in the body of all views. Now, we have placed that line in the body of the main layout page. Every view can access that. Now, the sending the token back part with request we created a java script file to work globally, and we never need to write any line of code for ajax or fetch anymore. That is the reason why we move the helper tag of MVC to the body of the layout page to be accessible by all pages. When we attach the code from the global script, we ignore the safe method requests. That code is in global-ajax.js and source is referenced just a line above the interceptor js file in the layout page; for the form to submit, we need to find the input field, read the value of the token, and add that manually in the form body. Mvc default middleware will create and set the token in every request response cycle. Our global java script will send the token back like the default settings. For that reason, the MVC default helper tag is moved to the main layout (global), and we are not required to write the tag helper for the views. 
+ðŸ”„(100%) We have made some changes in the process to do the task dynamically. We made the part of code global (ajax, fetch and form submit). Previously, we used to paste the tag helper in the body of all views. Now, we have placed that line in the body of the main layout page. Every view can access that. Now, the sending the token back part with request we created a java script file to work globally, and we never need to write any line of code for ajax or fetch anymore. That is the reason why we move the helper tag of MVC to the body of the layout page to be accessible by all pages. When we attach the code from the global script, we ignore the safe method requests. That code is in global-ajax.js and source is referenced just a line above the interceptor js file in the layout page; for the form to submit, we need to find the input field, read the value of the token, and add that manually in the form body. Mvc default middleware will create and set the token in every request response cycle. Our global java script will send the token back like the default settings. For that reason, the MVC default helper tag is moved to the main layout (global), and we are not required to write the tag helper for the views. 
 
-🔄(100%) We come back to the failed requests to call again. We have a refresh token; we have the global java script code to attach the token for anti-forgery (ajax, fetch or for submit); we can call the failed request from the interceptor code. User gets the same authenticated feel even if it was an outdated token. The background code keeps it unto date. 
+ðŸ”„(100%) We come back to the failed requests to call again. We have a refresh token; we have the global java script code to attach the token for anti-forgery (ajax, fetch or for submit); we can call the failed request from the interceptor code. User gets the same authenticated feel even if it was an outdated token. The background code keeps it unto date. 
 
-## Controller End Point:🔄(100%) 
+## Controller End Point:ðŸ”„(100%) 
 
 Request for new tokens are made to the controller end point. It is configured in the cookie path option (during cookie creation: login, refreshing). 
 
@@ -1241,15 +1241,15 @@ End Point: In the web app standard controller:
 
 Controller: Refresh,  
 
-Post (“/account/refresh-token”) 
+Post (â€œ/account/refresh-tokenâ€) 
 
 Action: Refresh 
 
-## How does the refresh work? 🔄(100%) 
+## How does the refresh work? ðŸ”„(100%) 
 
 We used tenant aware ITenantSetter to get the TenantId using DI in the controller.  
 
-Create the cookie name using the TenantId (resolved tenant id from DI) in the suffix: “.App.RefreshToken. {resolved TenantId}”. 
+Create the cookie name using the TenantId (resolved tenant id from DI) in the suffix: â€œ.App.RefreshToken. {resolved TenantId}â€. 
 
 Extract the token from the secure cookie from the Request.Cookies object using the created cookie name. We now have the token of the cookie. 
 
@@ -1261,9 +1261,9 @@ We append the short-lived Access Token JWT (Expires in 15 minutes) cookie and th
 
 We return the fresh access jwt in the JSON payload with OK status.  
 
-# Security (Identity Default Flow) User (login) 🔄(100%)
+# Security (Identity Default Flow) User (login) ðŸ”„(100%)
 
-### ✅Broken Access Control & Enumeration
+### âœ…Broken Access Control & Enumeration
 - Attackers input various email addresses into a forgotten password form to see which ones return a "User not found" error.
 - This maps out registered user bases for targeted phishing.
 
@@ -1272,33 +1272,33 @@ We return the fresh access jwt in the JSON payload with OK status.
 - We will check if the user exists and if the email is verified or not. If not exists and verified, the enumerating code from hacker or threat will be redirected, but we do not reveal if the user exists. This means that we will check the link with the existence and verified requirement of the link.
 - The threat doesn't know if the user or email already exists. They are running code against the login. We will rather provide a confirmation that check your inbox for the link to set up your password. This is how we are mitigating the Anti-Enumeration Logic. 
 
-### ✅Cryptographic Failures & Session Hijacking🔄(100%) 
+### âœ…Cryptographic Failures & Session HijackingðŸ”„(100%) 
 - Predictable reset tokens (like simple base64 hashes or sequential numbers) can be guessed by automated scripts, allowing malicious password overrides.
 - Cryptographic Token Lifecycles & Security Stamp Invalidation The workflow calls ASP.NET Core's internal GeneratePasswordResetTokenAsync(user). This function is from the Identity User Manager. This generates a time-bound, cryptographically random string during sending an email link.
 - Once ResetPasswordAsync (Identity owned method) completes successfully, ASP.NET Core automatically refreshes the user's Security Stamp in the database. This instantly invalidates the token timestamp. The mail link is no longer usable.
 
-### ✅Injection and Cross-Site Request Forgery🔄(100%) (Default with tenant specific cookie and custom validation) 
+### âœ…Injection and Cross-Site Request ForgeryðŸ”„(100%) (Default with tenant specific cookie and custom validation) 
 - Attackers spoof forms using unauthorized cross-domain scripts or target database flaws via inputs. The [ValidateAntiForgeryToken] attribute added to both POST endpoints (action) in controller.
 - They work side-by-side with @Html.AntiForgeryToken() implicitly built into the views.
 - Entity Framework Core acts as the data layer (ApplicationDbContext which is Identity configured). By utilizing parameterized LINQ parameters under the hood FindByEmailAsync(email) before signing in a user reduced the risk of password injection.
 
-### ✅Identification and Authentication🔄(100%)
+### âœ…Identification and AuthenticationðŸ”„(100%)
 - Failure Weak reset pathways easily bypass initial account defenses, nullifying complex user passwords.
 - The system explicitly requires email verification before allowing a password to reset flow (IsEmailConfirmedAsync) and login. 
 
-# Solution Architecture (.NET 8.0):🔄(100%) 
+# Solution Architecture (.NET 8.0):ðŸ”„(100%) 
 Current Archiecture is:
-1. ✅Monolithich:
+1. âœ…Monolithich:
 - One deployable unit, can be scaled horizontally and vertically). Above has details about scaleing for this application.
-2. ✅Clean Architecture:
+2. âœ…Clean Architecture:
   
-- 🔄(100%) Makes the code organnized and maintainable.
-- 🔄(100%) The primary objective was to make the code modular, reusable, separation of the concerns, and readable while doing the code for the solution.
-- 🔄(100%) Another objective was to make sure it is Linux deployable and keeping the services completely separated from the presentation code (Web Project). Now, code is separated and using services but the API project is not there yet.
-- 🔄(100%) My plan to separate the services from the presentation is to make the web project light weight and reuse the same in different cross platform non-computer devices (Mobile, Tab).
-- 🔄(100%) Microsoft already has their own technology for app development (Xamarin) which uses the API (Web API) project hosted on any server. My plan was to keep the code common for everyone (web, mobile, & tablet). 
+- ðŸ”„(100%) Makes the code organnized and maintainable.
+- ðŸ”„(100%) The primary objective was to make the code modular, reusable, separation of the concerns, and readable while doing the code for the solution.
+- ðŸ”„(100%) Another objective was to make sure it is Linux deployable and keeping the services completely separated from the presentation code (Web Project). Now, code is separated and using services but the API project is not there yet.
+- ðŸ”„(100%) My plan to separate the services from the presentation is to make the web project light weight and reuse the same in different cross platform non-computer devices (Mobile, Tab).
+- ðŸ”„(100%) Microsoft already has their own technology for app development (Xamarin) which uses the API (Web API) project hosted on any server. My plan was to keep the code common for everyone (web, mobile, & tablet). 
 
-# 🔄(100%) The Best Practices by Research 
+# ðŸ”„(100%) The Best Practices by Research 
 **Note:** 
 - Before planning for the multitenant application saas, I didn't consider or research the scaling part. Still it is applicable with curret design. (Vertical ad Horizontal Scale)
 - I started to create the architecture of the new solution, keeping in mind the best practices of design and architecture. 
@@ -1386,7 +1386,7 @@ Ensures a specific tenant or user always hits the exact same VPS instance, which
 ## Background: 
 I started my code to build and run for a client (small shop). It was previously made for an online marketplace. That was in .NET Framework 4.6 where you must deploy the portal in a windows or cloud based (Microsoft Azure) in Platform Service as a web application. Deployment infrastructure/platform service is a windows server based. 
 
-When I started looking at the code and searching on the internet, I found that Microsoft doesn’t have any support over the framework because of security vulnerability. 
+When I started looking at the code and searching on the internet, I found that Microsoft doesnâ€™t have any support over the framework because of security vulnerability. 
 
 ### I decided to do a migration of my code in .NET 8.0 because it has long term support plan and it is portable both in Windows and Linux servers. Also, the technology supports cross platforms including mobile devices and tablets.
 
@@ -1412,7 +1412,7 @@ It is extended to use tenants (IdentityUser is now:
 3. It has changed for multi-tenant: Global Admin and User. Now, we have tenant specific roles too. 
 
 ## Software Scope:
-1. **Module: Account Management (Multi Tenant Model)** Anyone can create an account to purchase products, registration requires email verification before login is allowed, email Verification process: a verification email is sent after registration, the link is valid for 2 hours; after that, it expires, Without verification, users cannot log in; getting a new verification link, try logging in with your registered email and password; a new verification email will be sent, use the “Forgot Password” link, enter your email, and receive a fresh verification link, Security Policy: No user can log in until their email is confirmed, Password reset and account recovery options are built in. In short: the page outlines a strict email verification policy to ensure that only confirmed users can access accounts, with built-in methods to resend verification links if needed. **For multi tenant integration, some new fetures are being added**
+1. **Module: Account Management (Multi Tenant Model)** Anyone can create an account to purchase products, registration requires email verification before login is allowed, email Verification process: a verification email is sent after registration, the link is valid for 2 hours; after that, it expires, Without verification, users cannot log in; getting a new verification link, try logging in with your registered email and password; a new verification email will be sent, use the â€œForgot Passwordâ€ link, enter your email, and receive a fresh verification link, Security Policy: No user can log in until their email is confirmed, Password reset and account recovery options are built in. In short: the page outlines a strict email verification policy to ensure that only confirmed users can access accounts, with built-in methods to resend verification links if needed. **For multi tenant integration, some new fetures are being added**
 2. **Module: Manage Advertisement Posts** Here in this shop example, we are considering content (image, link, short note, YouTube link) which are not the shop owner's products to sell. These are to be sold to online users. Users can add the products to the shopping cart and order them from the tenant store. Company User/Tenant Content Mananger: he/she can add, update and delete a product and see the list of products for the shop. The purpose of this module is: add a product, update an existing product, delete a product, see the list of all products. Each Products can have as many images as he/she (shop owners/tenant) wants. Until now, no validation has been provided to restrict users from entering a limited number of product images. A product has few fields: product name, description, category, subcategory, price, discount, sale commission (if the shop/tenant wants to sell by any third-party shop/tenant), search tag, images (any number)
 4. **Module: Page Settings &  Configuration** When Shop Admin/Tenant Admin will configure the pages of the website, he/she can select template for the panel (a row in a page) to select from the products. This module will setup the products to display on the pages. Templates are designed for these products. These templates only show products with links to view details of the product or to add to cart. Remember that there are other templates for ad posts (shop admin/tenant admin) created in mosule 2, which can also be added in a row of a page.
 
@@ -1428,7 +1428,7 @@ It is extended to use tenants (IdentityUser is now:
 - Install-Package Microsoft.EntityFrameworkCore.Design -Version 8.0.0 
 
 ## GitHub Action (Continuous Integration CI) 
-✅ 1. This repository is now configured with automated CI workflows (dotnet.yml: Tests on every push/PR to master) 
+âœ… 1. This repository is now configured with automated CI workflows (dotnet.yml: Tests on every push/PR to master) 
 
 <img width="901" height="487" alt="GithubSocialImag1" src="https://github.com/user-attachments/assets/96d62ec1-4457-4c2f-914c-10e41e301e66" />
 

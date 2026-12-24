@@ -1,8 +1,8 @@
-<img width="1765" height="783" alt="tensor-lens-adjusted5" src="https://github.com/user-attachments/assets/f24c4262-3f22-49de-86a6-ef37ab839cfc" />
+﻿<img width="1765" height="783" alt="tensor-lens-adjusted5" src="https://github.com/user-attachments/assets/f24c4262-3f22-49de-86a6-ef37ab839cfc" />
 
 # Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
 
-[Documentation Home](docs/README.md) • [Deployment & Operations Runbook](docs/DEPLOYMENT.md) • [Deployment Runbook v2](docs/DEPLOYMENT-v2.md) • [Deployment Runbook v3](docs/DEPLOYMENT-v3.md) • [Middleware Pipeline & Security Architecture](docs/MIDDLEWARE_PIPELINE-v3.md) • [Domain Models & Database Architecture](docs/DOMAIN-MODELS.md) • [Authentication & Onboarding Runbook](docs/AUTH-TESTING.md) • [Contributing](docs/CONTRIBUTING.md) • [Security Policy](docs/SECURITY.md) • [License](docs/LICENSE.txt) • [YouTube Playlist](https://youtube.com) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
+[Documentation Home](docs/README.md) â€¢ [Deployment & Operations Runbook](docs/DEPLOYMENT.md) â€¢ [Deployment Runbook v2](docs/DEPLOYMENT-v2.md) â€¢ [Deployment Runbook v3](docs/DEPLOYMENT-v3.md) â€¢ [Middleware Pipeline & Security Architecture](docs/MIDDLEWARE_PIPELINE-v3.md) â€¢ [Domain Models & Database Architecture](docs/DOMAIN-MODELS.md) â€¢ [Authentication & Onboarding Runbook](docs/AUTH-TESTING.md) â€¢ [Contributing](docs/CONTRIBUTING.md) â€¢ [Security Policy](docs/SECURITY.md) â€¢ [License](docs/LICENSE.txt) â€¢ [YouTube Playlist](https://youtube.com) â€¢ [Code Fostering (GitHub Repository)](#code-fostering-github-repository) â€¢ [Author Note](#author-note)
 
 ---
 
@@ -11,7 +11,7 @@
 - [Project Overview](#project-overview)
 - [Documentation Index](#documentation-index)
 - [Store Features](#store-features)
-- [Quick Start — Installation & Setup](#quick-start--installation--setup)
+- [Quick Start â€” Installation & Setup](#quick-start--installation--setup)
 - [Architecture & Tutorial Notes](#architecture--tutorial-notes)
 - [Program.cs & Middleware Pipeline](#programcs--overview)
 - [Token Refresh & Security](#token-refresh-sequence-diagram)
@@ -43,6 +43,7 @@ All technical runbooks, architectural specs, and verification guides live inside
 | [Middleware Pipeline & Security Architecture](docs/MIDDLEWARE_PIPELINE-v3.md) | File-by-file ASP.NET Core 8.0 request pipeline, custom middlewares, DI composition, and audit notes |
 | [Domain Models & Database Architecture](docs/DOMAIN-MODELS.md) | Entity mappings across `IdentityDatabase`, `CloneTenantDatabase`, and `LogDatabase` |
 | [Authentication & Onboarding Runbook](docs/AUTH-TESTING.md) | Post-deployment verification procedures for sign-in/logout, subdomain redirects, and store registration |
+| [CI/CD Branch Promotion & GHCR Pipeline](docs/CI-CD-WORKFLOW.md) | Automated GitHub Actions workflows, `master -> test -> production` branch promotion, and GHCR image builds |
 | [Publish Commands Help](docs/PublishCommandsHelp.txt) | Quick command reference for publishing and operations |
 | [Contributing Guidelines](docs/CONTRIBUTING.md) | Contribution workflow, coding standards, and black-box testing instructions |
 | [Security Policy](docs/SECURITY.md) | Supported versions and vulnerability reporting guidelines |
@@ -51,7 +52,7 @@ All technical runbooks, architectural specs, and verification guides live inside
 ---
 
 ## Store Features
-- Tenant hosting modes: domain, subdomain, subdirectory — tenant resolution by middleware. (domain is tested) [Domain resolved & Isolated Page Settings](https://youtu.be/f5OsQIjiqWQ?si=XAH71ESAGATMIPXZ)
+- Tenant hosting modes: domain, subdomain, subdirectory â€” tenant resolution by middleware. (domain is tested) [Domain resolved & Isolated Page Settings](https://youtu.be/f5OsQIjiqWQ?si=XAH71ESAGATMIPXZ)
 - Tenant home page: public storefront per tenant with theme, [logo](https://youtu.be/mAzMkRouGys?si=xTOPki61ezr8ik5v), hero/banner, and contact info. [Home Page](https://youtu.be/-LjX4LwCpa8?si=WelrB2nSTxWe89Zm)
 - Page settings (tenant-scoped): store name, description, contact, localization, theme selection, and custom pages (organize the home page with own products and template panels via drag & drop).
 [Configure Home Page (using templates) - Tenant 2](https://youtu.be/HKa_ty44JhI)
@@ -77,7 +78,7 @@ Notes:
 
 ---
 
-## Quick Start — Installation & Setup
+## Quick Start â€” Installation & Setup
 1) [Step 1: VS 2026 Download](https://youtu.be/JX4WnexPvPE) 
 2) [Step 2.0 Download SQL Server Express](https://youtu.be/mvb8XGVaHDQ?si=d-hAprSIAfwubz_R)
 3) [Step 2.1 SQL Server (For Exploration)](https://youtu.be/n7fg_V2-5FU?si=JBN0xZxoC2l0_qSJ)
@@ -114,7 +115,7 @@ Notes
 - Identity is integrated and uses a shared database for identity and business entities.
 - Tenant resolution is domain-based by default (local testing supported). The code includes query filters and middleware hooks to enforce tenant isolation.
 
-Quick example — run the worker locally
+Quick example â€” run the worker locally
 
 1. Ensure `appsettings.Development.json` contains a valid connection string and `SmtpSettings`.
 2. Start the database (localdb or Docker container).
@@ -134,7 +135,7 @@ This document explains the composition of the ASP.NET Core entry pipeline (`Prog
 
 ---
 
-## Program.cs — overview
+## Program.cs â€” overview
 
 Key responsibilities performed in `Program.cs`:
 - Build `WebApplication` and configure Kestrel to read from configuration
@@ -553,14 +554,14 @@ Below is every extension method referenced from `Main.WebAppCore/Program.cs` wit
 
 - **May 2026:** Began migration from legacy .NET Framework 4.6 to ASP.NET Core. Evaluated Identity membership and cross-platform support.
 - **June 2026:** Modernized the solution; targeted .NET 8 after resolving package compatibility and build issues.
-- **July–Sep 2026:** Focused on multi-tenant architecture, query filters, middleware, and deployment considerations.
-- **Oct–Dec 2026:** Containerized multi-tenant stack with Docker Compose, Nginx reverse proxy, Python certificate provisioner, and transactional email outbox worker.
+- **Julyâ€“Sep 2026:** Focused on multi-tenant architecture, query filters, middleware, and deployment considerations.
+- **Octâ€“Dec 2026:** Containerized multi-tenant stack with Docker Compose, Nginx reverse proxy, Python certificate provisioner, and transactional email outbox worker.
 
 ---
 
 ## Code Fostering (GitHub Repository)
 
-With the knowledge of technology-based work experiences, I can prepare a container (consider a GitHub repository). It is a part of fostering education (knowledge and experience-based delivery of code). In the fostering process, code is a part of education so engineers can read, learn, enrich, and adopt it—turning code into a software product usable in a production environment, not just a prototype.
+With the knowledge of technology-based work experiences, I can prepare a container (consider a GitHub repository). It is a part of fostering education (knowledge and experience-based delivery of code). In the fostering process, code is a part of education so engineers can read, learn, enrich, and adopt itâ€”turning code into a software product usable in a production environment, not just a prototype.
 
 ### Hardware Fostering
 To make code fostering working and impactful, stack technologies, domain, hardware, and datacenter vendors hosting them are all part of the ecosystem.
